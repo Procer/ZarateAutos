@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Showroom V3 | Zárate Autos</title>
+    <link href="/styles.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+        body { font-family: 'Outfit', sans-serif; background: #0f1117; color: white; margin: 0; padding: 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: #1a1c23; border-radius: 30px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+        .card img { width: 100%; aspect-ratio: 3/4; object-fit: contain; }
+        .card-body { padding: 20px; }
+        .price { font-size: 24px; font-weight: 900; color: #f1cbcb; }
+        
+        /* Detección de orientación */
+        .card img.landscape { object-fit: contain !important; }
+        .card img.portrait { object-fit: contain !important; }
+        
+        .filter-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; display: none; align-items: flex-end; }
+        .filter-modal.active { display: flex; }
+        .filter-content { background: #1a1c23; width: 100%; padding: 40px; border-radius: 40px 40px 0 0; max-height: 80vh; overflow-y: auto; }
+        
+        input, button { padding: 15px; border-radius: 15px; border: none; font-family: inherit; }
+        input[type="text"] { background: rgba(255,255,255,0.05); color: white; width: 100%; box-sizing: border-box; }
+        .btn-apply { background: #f1cbcb; color: #0f1117; font-weight: 900; cursor: pointer; width: 100%; margin-top: 20px; }
+        .btn-filter { background: rgba(255,255,255,0.1); color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-between; align-items: center; margin-bottom: 40px;">
+            <h1>SHOWROOM</h1>
+            <button class="btn-filter" onclick="showFilters()">FILTRAR</button>
+        </div>
+        <div id="catalog" class="grid"></div>
+    </div>
+
+    <div id="filterModal" class="filter-modal">
+        <div class="filter-content">
+            <h2 style="margin-top: 0">Filtros</h2>
+            <p>Modelo o Marca:</p>
+            <input type="text" id="modelInput" placeholder="Ej: Bronco, Focus...">
+            <button class="btn-apply" onclick="apply()">APLICAR FILTROS</button>
+            <button class="btn-apply" style="background: transparent; color: white; border: 1px solid white" onclick="reset()">LIMPIAR TODO</button>
+            <button class="btn-apply" style="background: #333; color: white" onclick="hideFilters()">CERRAR</button>
+        </div>
+    </div>
+
+    <script>
+        let filters = { model: '', maxPrice: 999999999 };
+
+        async function load() {
+            const catalog = document.getElementById('catalog');
+            catalog.innerHTML = '<h2>Cargando...</h2>';
+            
+            const url = `/api/public/inventory?model=${filters.model}&maxPrice=${filters.maxPrice}`;
+            console.log("LLAMANDO A:", url);
+            
+            const res = await fetch(url);
+            const data = await res.json();
+            
+            catalog.innerHTML = '';
+            data.forEach(v => {
+                let imgs = []; try { imgs = JSON.parse(v.ImagesJson || '[]'); } catch(e){}
+                const img = imgs.length > 0 ? imgs[0].ImageUrl : 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400';
+                
+                catalog.innerHTML += `
+                    <div class="card">
+                        <img src="${img}" onload="this.classList.add(this.naturalWidth > this.naturalHeight ? 'landscape' : 'portrait')">
+                        <div class="card-body">
+                            <h3>${v.Make} ${v.Model}</h3>
+                            <p class="price">$${new Intl.NumberFormat('de-DE').format(v.Price)}</p>
+                            <p>${v.Year} | ${v.Mileage} KM</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function showFilters() { document.getElementById('filterModal').classList.add('active'); }
+        function hideFilters() { document.getElementById('filterModal').classList.remove('active'); }
+
+        function apply() {
+            const val = document.getElementById('modelInput').value;
+            filters.model = val.trim();
+            alert("Buscando: " + filters.model);
+            hideFilters();
+            load();
+        }
+
+        function reset() {
+            document.getElementById('modelInput').value = '';
+            filters.model = '';
+            alert("Limpiando filtros...");
+            hideFilters();
+            load();
+        }
+
+        load();
+    </script>
+</body>
+</html>

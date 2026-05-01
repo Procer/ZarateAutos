@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1d1f29",
+                        "surface-variant": "#32343e",
+                        "on-surface-variant": "#e3beba",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "tertiary": "#62d9cc",
+                        "on-secondary-fixed-variant": "#474746",
+                        "tertiary-fixed": "#81f6e8",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "inverse-on-surface": "#2e303a",
+                        "on-tertiary-container": "#00302b",
+                        "surface-dim": "#11131c",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "secondary": "#c8c6c5",
+                        "background": "#11131c",
+                        "on-primary-fixed-variant": "#93000d",
+                        "on-primary-fixed": "#410002",
+                        "on-error": "#690005",
+                        "surface": "#11131c",
+                        "on-tertiary-fixed": "#00201d",
+                        "surface-container-low": "#191b24",
+                        "on-primary": "#690007",
+                        "surface-container-lowest": "#0c0e17",
+                        "on-secondary": "#303030",
+                        "surface-bright": "#373943",
+                        "on-primary-container": "#5c0005",
+                        "inverse-surface": "#e1e1ef",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#003732",
+                        "secondary-container": "#474746",
+                        "error-container": "#93000a",
+                        "on-background": "#e1e1ef",
+                        "primary-fixed": "#ffdad6",
+                        "primary": "#ffb4ac",
+                        "outline": "#aa8985",
+                        "surface-tint": "#ffb4ac",
+                        "surface-container-highest": "#32343e",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "surface-container-high": "#282933",
+                        "outline-variant": "#5b403d",
+                        "primary-container": "#fe554d",
+                        "inverse-primary": "#b72121",
+                        "tertiary-fixed-dim": "#62d9cc",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary-container": "#13a296",
+                        "on-surface": "#e1e1ef"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(40, 41, 51, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .ghost-border {
+            border: 1px solid rgba(91, 64, 61, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 w-full bg-[#11131c] dark:bg-[#11131c] flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="text-[#ffb4ac] active:scale-95 transition-transform">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-['Space_Grotesk'] font-bold tracking-tight text-[#ffb4ac] text-xl">Configuración</h1>
+</div>
+<div class="font-['Space_Grotesk'] text-xl font-black text-[#ffb4ac]">ZÁRATE AUTOS</div>
+</header>
+<main class="max-w-2xl mx-auto px-6 mt-8 space-y-10">
+<!-- Perfil de la Agencia Section -->
+<section class="space-y-6">
+<div class="flex flex-col items-center">
+<div class="relative group">
+<div class="w-28 h-28 rounded-xl overflow-hidden bg-surface-container-high ghost-border flex items-center justify-center">
+<img alt="Logo de la Agencia" class="w-full h-full object-cover" data-alt="Modern minimalist automotive dealership logo on a dark glass building facade with dramatic low key lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPLnR1YdW1kHgFM0aSoKk1A9xuwHDSJQIQGgmqTphMm_PmDZi-KAi5Duzzhqf56XaG7NwNN-MJ7KUHvZ_0c57S4nf6SwI9fWuSTs03bh18i1zp83Pje-7bKeLb_nRAd2Ae4ESmR5srGppreUDaRJlr8smug3bUOfQzCauJOxClF5EZpSyvydQML49O2VuOgtti_X99OB7YBtverHCUxS5jt3-0-vPl8oQqY5WLLZJW4MfW6-kKDJeGU1t3bqBvqOTM3ica5NKYc1Y"/>
+</div>
+<button class="absolute -bottom-2 -right-2 bg-primary-container text-on-primary p-2 rounded-lg shadow-lg hover:scale-110 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<p class="mt-4 font-label text-[11px] uppercase tracking-[0.05em] text-outline">Logo de la Agencia</p>
+</div>
+<div class="glass-card p-6 rounded-xl space-y-4">
+<div class="space-y-2">
+<label class="font-label text-[11px] uppercase tracking-[0.05em] text-outline ml-1">Nombre de la Agencia</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-on-surface font-headline font-medium py-3 transition-colors" type="text" value="Zárate Autos Premium"/>
+</div>
+</div>
+</section>
+<!-- Datos de Contacto Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+<h2 class="font-headline text-lg font-bold text-primary shrink-0">Datos de Contacto</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="glass-card p-6 rounded-xl space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label text-[11px] uppercase tracking-[0.05em] text-outline ml-1">Teléfono (WhatsApp)</label>
+<div class="flex items-center gap-3 bg-surface-container-lowest border-b-2 border-outline-variant px-1">
+<span class="material-symbols-outlined text-tertiary text-sm">phone_iphone</span>
+<input class="bg-transparent border-none focus:ring-0 w-full py-3" placeholder="+54 11 0000 0000" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-[11px] uppercase tracking-[0.05em] text-outline ml-1">Instagram</label>
+<div class="flex items-center gap-3 bg-surface-container-lowest border-b-2 border-outline-variant px-1">
+<span class="material-symbols-outlined text-primary text-sm">photo_camera</span>
+<input class="bg-transparent border-none focus:ring-0 w-full py-3" placeholder="@zarate.autos" type="text"/>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label text-[11px] uppercase tracking-[0.05em] text-outline ml-1">Dirección</label>
+<div class="flex items-center gap-3 bg-surface-container-lowest border-b-2 border-outline-variant px-1">
+<span class="material-symbols-outlined text-outline text-sm">location_on</span>
+<input class="bg-transparent border-none focus:ring-0 w-full py-3" placeholder="Av. Libertador 1234, Buenos Aires" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Configuraciones del Micrositio Section -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+<h2 class="font-headline text-lg font-bold text-primary shrink-0">Micrositio</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="glass-card p-6 rounded-xl space-y-8">
+<!-- Toggles -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline font-medium text-on-surface">Mostrar contador de visitas</h3>
+<p class="text-xs text-outline">Visible en la parte inferior de tu catálogo</p>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-surface-container-highest transition-colors focus:outline-none">
+<span class="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-primary-fixed-dim transition-transform"></span>
+</button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline font-medium text-on-surface">Permitir compartir catálogo</h3>
+<p class="text-xs text-outline">Habilita el botón de compartir vía redes</p>
+</div>
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-surface-container-highest transition-colors focus:outline-none">
+<span class="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-primary-fixed-dim transition-transform"></span>
+</button>
+</div>
+</div>
+<!-- Color Selector -->
+<div class="space-y-4">
+<label class="font-label text-[11px] uppercase tracking-[0.05em] text-outline ml-1">Color de Acento del Micrositio</label>
+<div class="flex flex-wrap gap-4 items-center">
+<button class="w-10 h-10 rounded-full bg-[#F85149] ring-2 ring-offset-4 ring-offset-background ring-primary transition-all"></button>
+<button class="w-10 h-10 rounded-full bg-[#62d9cc] hover:scale-110 transition-all"></button>
+<button class="w-10 h-10 rounded-full bg-[#4facfe] hover:scale-110 transition-all"></button>
+<button class="w-10 h-10 rounded-full bg-[#f6d365] hover:scale-110 transition-all"></button>
+<button class="w-10 h-10 rounded-full bg-surface-variant border border-outline-variant flex items-center justify-center hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined text-sm">palette</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Button -->
+<div class="pt-6">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold text-lg py-4 rounded-md shadow-2xl hover:brightness-110 active:scale-[0.98] transition-all tracking-wider">
+                GUARDAR CAMBIOS
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#191b24]/80 backdrop-blur-md rounded-t-xl" style="box-shadow: 0px -8px 24px rgba(0,0,0,0.3);">
+<div class="flex flex-col items-center justify-center text-[#90909a] hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-[0.05em] uppercase mt-1">Inventario</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#90909a] hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined">sell</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-[0.05em] uppercase mt-1">Ventas</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#90909a] hover:text-white transition-all cursor-pointer">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-[0.05em] uppercase mt-1">Métricas</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#f85149]/20 text-[#ffb4ac] rounded-full px-4 py-1 active:scale-90 duration-200 transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-[0.05em] uppercase mt-1">Perfil</span>
+</div>
+</nav>
+</body></html>

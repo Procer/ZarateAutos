@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZÁRATE AUTOS | Showroom Móvil</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-low": "#191b24",
+              "secondary-container": "#474746",
+              "on-secondary-container": "#b7b5b4",
+              "inverse-on-surface": "#2e303a",
+              "inverse-primary": "#b72121",
+              "tertiary-fixed": "#81f6e8",
+              "surface-container-highest": "#32343e",
+              "on-surface": "#e1e1ef",
+              "on-background": "#e1e1ef",
+              "tertiary-container": "#13a296",
+              "on-tertiary-container": "#00302b",
+              "surface-container": "#1d1f29",
+              "surface-container-lowest": "#0c0e17",
+              "on-surface-variant": "#e3beba",
+              "on-primary-container": "#5c0005",
+              "inverse-surface": "#e1e1ef",
+              "surface-dim": "#11131c",
+              "surface": "#11131c",
+              "secondary-fixed-dim": "#c8c6c5",
+              "secondary-fixed": "#e5e2e1",
+              "on-tertiary-fixed": "#00201d",
+              "on-secondary": "#303030",
+              "on-primary": "#690007",
+              "on-primary-fixed": "#410002",
+              "surface-variant": "#32343e",
+              "outline": "#aa8985",
+              "tertiary-fixed-dim": "#62d9cc",
+              "on-tertiary-fixed-variant": "#005049",
+              "on-tertiary": "#003732",
+              "on-primary-fixed-variant": "#93000d",
+              "primary": "#ffb4ac",
+              "error": "#ffb4ab",
+              "primary-container": "#fe554d",
+              "tertiary": "#62d9cc",
+              "secondary": "#c8c6c5",
+              "primary-fixed": "#ffdad6",
+              "outline-variant": "#5b403d",
+              "error-container": "#93000a",
+              "on-secondary-fixed-variant": "#474746",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#ffb4ac",
+              "surface-tint": "#ffb4ac",
+              "on-error-container": "#ffdad6",
+              "background": "#11131c",
+              "surface-container-high": "#282933",
+              "surface-bright": "#373943",
+              "on-secondary-fixed": "#1b1c1c"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(50, 52, 62, 0.4);
+            backdrop-filter: blur(12px);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 180, 172, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="bg-[#11131c] dark:bg-[#11131c] docked full-width top-0 z-50 fixed w-full">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#F85149]">menu</span>
+<h1 class="font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold text-[#F85149] italic">ZÁRATE AUTOS</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-[#F85149] font-bold font-['Space_Grotesk'] uppercase tracking-widest text-sm hover:text-white transition-colors duration-300" href="#">Inventory</a>
+<a class="text-gray-400 font-['Space_Grotesk'] uppercase tracking-widest text-sm hover:text-white transition-colors duration-300" href="#">Analytics</a>
+<a class="text-gray-400 font-['Space_Grotesk'] uppercase tracking-widest text-sm hover:text-white transition-colors duration-300" href="#">Sales</a>
+</nav>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a high-end car dealership manager in a sharp suit with warm studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJLkp6UdlIU34swgvfmD6wbbcWw09JyoWrurO4v65IIF0jAnFCLPL9VvcNsclvBh8evbZn1ohEHu6lPq_lFmmxAaO0aNhT_ZJBT90pn8BzBBO0c9vwTgpjA1jbbeTTmb70wEFpVDJqyQXstARyaIrXEgzI2GJBoMVGBZRVOhLUipdtnUTdHlrRVz76ZfOmezAXxSXOjRHq2W1f6gJB92RTrd5Hy7wL1Xbprufb2nxlVG2bSrurGdCQVqb6Ksc22_5dnHiszI3XWW0"/>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-b from-[#191b24] to-transparent h-px w-full"></div>
+</header>
+<main class="pt-16 pb-24">
+<!-- Hero Section -->
+<section class="relative h-[707px] w-full flex items-end overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="dramatic wide shot of a luxury sports car parked inside a minimalist concrete and glass architecture showroom at twilight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwsjm3robxbkvasX0nLgsVbX-gZoGWhtjku8kH4FQeVGhlmqEMwMATMAc55XPEi2WPp-2OgCdJqXTzYLkncFUU9z6QAXXMUdmhmXBd_jlOyqE2BLS6ZPufroC_1HxOsMiIHySymSrgYgYFCa6BJdUrfuxYi52qeIRMDlMY6AMMPGZSTmFKe_Xzukscq5PtXjqC2sH0xIXOWSS0IAeTQZCqoLXcIgexTDxCpO1PyB4F0sXZLdWLkqzvv6_EULJHWyqZGP7ZTSK601k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 p-8 md:p-16 max-w-4xl">
+<span class="inline-block py-1 px-3 mb-4 rounded-full bg-primary/20 text-primary border border-primary/30 text-[10px] uppercase tracking-[0.2em] font-bold">
+                    Agencia Premium
+                </span>
+<h2 class="font-headline text-5xl md:text-7xl font-black italic tracking-tighter text-white mb-6 uppercase">
+                    Velocidad y <br/> <span class="text-primary text-glow">Perfección.</span>
+</h2>
+<p class="text-on-surface-variant text-lg max-w-xl mb-8 leading-relaxed">
+                    Elevamos la experiencia de conducción a un nivel superior. Descubre nuestra curaduría exclusiva de vehículos de alta gama en el corazón de la ciudad.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-primary-container font-headline font-bold px-8 py-4 rounded-md flex items-center gap-2 hover:scale-105 transition-transform">
+                        VER CATÁLOGO
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<button class="glass-card border border-outline-variant/20 text-white font-headline font-bold px-8 py-4 rounded-md">
+                        CONOCER MÁS
+                    </button>
+</div>
+</div>
+</section>
+<!-- KPI / Stats Bar -->
+<section class="px-6 -mt-12 relative z-20">
+<div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="surface-container-high p-6 rounded-xl border-b-2 border-primary/50 shadow-2xl">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold mb-1">Stock Actual</p>
+<p class="font-headline text-3xl font-black text-white">42</p>
+</div>
+<div class="surface-container-high p-6 rounded-xl border-b-2 border-tertiary/50 shadow-2xl">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold mb-1">Entregas 2024</p>
+<p class="font-headline text-3xl font-black text-white">128</p>
+</div>
+<div class="surface-container-high p-6 rounded-xl border-b-2 border-primary/50 shadow-2xl">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold mb-1">Años Exp.</p>
+<p class="font-headline text-3xl font-black text-white">15+</p>
+</div>
+<div class="surface-container-high p-6 rounded-xl border-b-2 border-tertiary/50 shadow-2xl">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold mb-1">Garantía Premium</p>
+<p class="font-headline text-3xl font-black text-white">100%</p>
+</div>
+</div>
+</section>
+<!-- Featured Inventory (Bento Grid) -->
+<section class="max-w-7xl mx-auto px-6 py-24">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<h3 class="font-headline text-3xl font-bold uppercase tracking-tight text-white italic">Inventario Destacado</h3>
+<div class="h-1 w-24 bg-primary mt-2"></div>
+</div>
+<div class="flex gap-2">
+<button class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center bg-primary text-on-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Large Card -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-2xl aspect-video md:aspect-auto">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="side view of a sleek charcoal grey modern supercar in a high-contrast studio setting with moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTiAP_4e0MTIyN3CMoMrYyXU_X8_VrG_m9o1p8YTJSaZ0axtDv0iQbmF1re9ss_y7P3GODomo_j70FvFl8u--r7eqmU2VuzZjSLviTewf-5XtlOH2cR-_pcJmLIJ0B098UK8sFvAA1i7kccnOsoQu94PtngO8_V_puxb2fwfRlI4r86Fug6BKw-c8TZ1MKs0OtkAyHD7kMbbMEtfL32C-OtvcoZOqtdT_T2oBu8c5hTV4W3PJ3Uqif3Ow03tM5JFIxpxScQ9cf7Bw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="bg-tertiary text-on-tertiary text-[10px] px-2 py-1 font-bold rounded mb-2 inline-block">RECIÉN LLEGADO</span>
+<h4 class="font-headline text-3xl font-black text-white italic uppercase">Porsche 911 GT3 RS</h4>
+<p class="text-primary font-headline text-xl font-bold mt-1">$285,000 USD</p>
+</div>
+</div>
+<!-- Vertical Card -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-2xl aspect-[3/4]">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="close up of the front grill and headlight of a luxury black sedan with sharp reflections and professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq-gFprK9-h0WMV43KvWojPEGyp_h59w8gKC2TIlczcJQlUHljgNZm49rplDUBuK3GBgNWS47KRSK6n_5fG0cy2CsqMXZRLdsV323mah27vxzJvS3QSZRac3WofnWq7iCi5uQ5V8PDrCsVwzJxN8FQ0vNeLz7t2Z7Bgc4oILtrlMnjYAgPncm9q1JBE469NFeTHYDQuwC40ztJQNbXcAI7K7U2gCktPvqA-Mcs1TzxeRQ1tlSOHPBt1wJmyjs2Bbkpt60toTNyJc0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h4 class="font-headline text-2xl font-black text-white italic uppercase">BMW M5 CS</h4>
+<p class="text-primary font-headline text-lg font-bold mt-1">$142,000 USD</p>
+</div>
+</div>
+<!-- Small Cards -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-2xl aspect-square">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="front view of a red italian exotic sports car against a dark background with artistic red lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo0cIktohZ3Ho8UIxJ6EC6h5TLAtGbx7cuLNQsXaT9nKAIujg9zIpKnpfTVFvwcQ4-e7WvpUmMgzKpXqCmbjJeelrxGPt5mVqIST1mKKX5nVpG0gHnbgc6xuDS7p9UcbgxswmWOrpm1d5Xh67G0H9eG8eAAbh9-t6oD18yCWRIgTvqs5caj8XyacasXZXDdN44f3J0rG-2Nkd8anP6FyjiF0twKleSTsYBPMO9fwdgUeZ4Hz6neaiEHs_1PHqmXjDCSBFDOxYI9rA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h4 class="font-headline text-xl font-black text-white italic uppercase">Ferrari F8</h4>
+<p class="text-primary font-headline font-bold">$310,000 USD</p>
+</div>
+</div>
+<div class="md:col-span-4 group relative overflow-hidden rounded-2xl aspect-square">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="detailed view of a luxury car interior featuring leather stitching and high-tech dashboard components" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsQJ5pdNRb6RYMSuEJzJgSi28_IxBus5S_zQHaBjH95j5LplL0X62N86rOVZODH0YblYUw98yVW-qnqvyvxqRGNJp5o9godnJ5-x329qpRcwJ9TUZDF9xIrEqR8WY5ze3eMv1QiCh-QH2bmpUWftiqdVH2OsWQkRmy8KA7C_2y9mHz9c4obEkTQTdW1Ppxhthw9OM2hAeEoEWe4EQVaah_bfBFw-V2QrilxrBp2R2ZwXq46SgJrnLPhLYqnbsk1-CjgJiMeTe_sJA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h4 class="font-headline text-xl font-black text-white italic uppercase">Audi RS6 Avant</h4>
+<p class="text-primary font-headline font-bold">$125,000 USD</p>
+</div>
+</div>
+<div class="md:col-span-4 group relative overflow-hidden rounded-2xl aspect-square bg-surface-container-high flex flex-col items-center justify-center text-center p-8 border border-outline-variant/10">
+<span class="material-symbols-outlined text-5xl text-primary mb-4">add_circle</span>
+<h4 class="font-headline text-xl font-black text-white italic uppercase">Ver Todo el Stock</h4>
+<p class="text-on-surface-variant text-sm mt-2">Más de 40 unidades disponibles para entrega inmediata.</p>
+</div>
+</div>
+</section>
+<!-- Location Section -->
+<section class="max-w-7xl mx-auto px-6 py-12">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="order-2 md:order-1">
+<h3 class="font-headline text-3xl font-bold uppercase tracking-tight text-white italic mb-6">Ubicación Estratégica</h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<div>
+<p class="text-white font-bold uppercase text-sm tracking-widest">Showroom Central</p>
+<p class="text-on-surface-variant">Av. de los Insurgentes 1240, CDMX, México</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<div>
+<p class="text-white font-bold uppercase text-sm tracking-widest">Horarios de Atención</p>
+<p class="text-on-surface-variant">Lun - Vie: 09:00 - 19:00<br/>Sáb - Dom: 10:00 - 15:00</p>
+</div>
+</div>
+<div class="pt-6">
+<p class="text-on-surface-variant italic mb-4">"Nuestra curaduría está disponible para visitas privadas bajo cita previa."</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-lg">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2 h-[400px] rounded-2xl overflow-hidden border border-outline-variant/20 shadow-2xl relative">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="minimalist dark map of a city center with red glowing highlights for the location of the dealership" data-location="Mexico City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNTTSVS57xfuRUwmfXsQIEiAFxQMd9ilDoa-vLpv7e87HTRu53iGaNRa-WI4DW651HVXDcrAsdFsnn6zFY__NTum8FqxXpOLiIVYct6k_J1dHOOkS9LiVT9A1nfPqZBw8bFtcUCmX05esvEyGSgYgm5LDD0kzuUTCaEkSDiBIi-MGJF3odJpUI5a4zPMoGaAb8u7ULyTHdTVBa-qMfoE_QbUncF-IZBAEB69UhSS8TltUGEtYZP9fucka3SYKZpnjokRDCw6lWoTU"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-primary rounded-full animate-ping absolute opacity-50"></div>
+<div class="w-6 h-6 bg-primary rounded-full relative z-10 border-4 border-white shadow-lg"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Profile Section -->
+<section class="max-w-7xl mx-auto px-6 py-24 border-t border-outline-variant/10">
+<div class="surface-container-low p-8 md:p-12 rounded-3xl flex flex-col md:flex-row gap-12 items-center">
+<div class="w-48 h-48 rounded-2xl overflow-hidden shrink-0 shadow-2xl rotate-3">
+<img class="w-full h-full object-cover" data-alt="close up profile of a successful automotive entrepreneur looking confidently at the camera with soft warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm2KOxcD2pyr515n7zU0vNYJRzeK5QsSpW1VZDqazEirG-mhFQMohXK7N4kMFWMgXeJ97oYAFcp86J_x7gzwEW4pwuTeDkokh99FCJxTUq_P21qP4U7l42kdeSJjjvVoGeAKAFh1K0X64LwP6CzxEdRbuh2UkZWSxeyWhH9m_8nCsL5Mr8NEdKLNsm7TSJPyn9JeHV_4YRLCgXTVhlITgVUXMID1MtfRGxgRrICUehm1LPjpEacKcfoghvVCy0d21Hrt89YtKTkLs"/>
+</div>
+<div>
+<span class="text-primary font-bold tracking-[0.3em] text-[10px] uppercase block mb-2">Fundador &amp; CEO</span>
+<h3 class="font-headline text-4xl font-black text-white italic uppercase mb-4">Ricardo Zárate</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed mb-6">
+                        "En Zárate Autos, no vendemos máquinas; entregamos hitos de ingeniería y diseño. Cada vehículo en nuestra colección ha sido seleccionado personalmente por su estado impecable y su carácter único."
+                    </p>
+<div class="flex flex-wrap gap-4">
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-lg">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-xs font-bold uppercase tracking-widest text-white">Certificado Premium</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-2 bg-surface-container-high rounded-lg">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold uppercase tracking-widest text-white">4.9 Google Reviews</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Contact Actions -->
+<div class="fixed bottom-24 right-6 flex flex-col gap-4 z-[60]">
+<a class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95" href="#">
+<svg class="w-7 h-7 fill-current" viewbox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217s.231.001.332.005c.109.004.258-.041.404.314.145.356.491 1.197.535 1.284.044.086.073.187.015.303-.059.117-.088.19-.174.29-.086.1-.181.222-.259.302-.087.09-.178.188-.077.362.102.174.453.748.972 1.21.67.597 1.231.782 1.405.869.174.087.275.072.376-.045.101-.117.433-.506.549-.68.116-.173.231-.144.39-.087s1.011.477 1.184.563c.174.087.289.13.332.202.045.072.045.419-.1.824z"></path></svg>
+</a>
+</div>
+<!-- BottomNavBar (Mobile Shell) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 md:hidden bg-[#11131c]/80 backdrop-blur-xl dark:bg-[#11131c]/80 border-t border-[#5b403d]/15 shadow-[0px_-8px_24px_rgba(0,0,0,0.5)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Profile</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#F85149] bg-[#282933]/60 rounded-full px-4 py-1 border border-[#F85149]/20 translate-y-[-2px] transition-all" href="#">
+<span class="material-symbols-outlined">public</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Site</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest pt-20 pb-12 md:pb-20 border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 md:col-span-1">
+<h2 class="font-headline font-black italic text-2xl text-primary tracking-tighter mb-6">ZÁRATE AUTOS</h2>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Referente nacional en comercialización de vehículos de alta gama y exóticos.</p>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Facebook</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Twitter</a>
+</div>
+</div>
+<div>
+<h4 class="font-headline font-bold text-white uppercase text-xs tracking-[0.2em] mb-6">Explorar</h4>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-white transition-colors" href="#">Catálogo Completo</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Novedades</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Servicio Post-venta</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Test Drives</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline font-bold text-white uppercase text-xs tracking-[0.2em] mb-6">Agencia</h4>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li><a class="hover:text-white transition-colors" href="#">Nuestra Historia</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Sucursales</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Membresía VIP</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Contacto</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline font-bold text-white uppercase text-xs tracking-[0.2em] mb-6">Suscribirse</h4>
+<p class="text-sm text-on-surface-variant mb-4">Recibe notificaciones de nuevos ingresos antes que nadie.</p>
+<div class="flex gap-2">
+<input class="bg-surface-container border-none rounded-md text-sm w-full focus:ring-1 focus:ring-primary" placeholder="Tu email" type="email"/>
+<button class="bg-primary-container p-2 rounded-md">
+<span class="material-symbols-outlined text-white">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">© 2024 ZÁRATE AUTOS GROUP. TODOS LOS DERECHOS RESERVADOS.</p>
+<div class="flex gap-6">
+<a class="text-[10px] text-on-surface-variant uppercase tracking-widest hover:text-white" href="#">Privacidad</a>
+<a class="text-[10px] text-on-surface-variant uppercase tracking-widest hover:text-white" href="#">Términos</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

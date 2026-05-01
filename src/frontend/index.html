@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CENTRO DE MANDO | Zárate Autos</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#11131c",
+                        "surface": "#11131c",
+                        "brand-red": "#F85149",
+                        "tertiary": "#62d9cc",
+                        "surface-container-high": "#282933",
+                        "surface-container-lowest": "#0c0e17"
+                    },
+                    fontFamily: { "headline": ["Space Grotesk"], "body": ["Inter"] }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(40, 41, 51, 0.4);
+            backdrop-filter: blur(20px);
+        }
+
+        .shimmer {
+            background: linear-gradient(135deg, #F85149 0%, #fe554d 100%);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(248, 81, 73, 0.3);
+            border-radius: 10px;
+        }
+
+        .brand-model-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid #F85149;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .brand-model-btn:hover {
+            background-color: rgba(248, 81, 73, 0.05);
+        }
+
+        .pleasant-pill {
+            flex: 1;
+            padding: 1rem 0.5rem;
+            border-radius: 0.75rem;
+            color: white !important;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: all 0.2s ease;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #F85149 !important;
+            background-color: rgba(248, 81, 73, 0.05) !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pleasant-pill.active {
+            background-color: #F85149 !important;
+            box-shadow: 0 10px 15px -3px rgba(248, 81, 73, 0.3);
+        }
+
+        .brand-model-input {
+            border: 1px solid #F85149 !important;
+            border-radius: 1rem !important;
+            padding: 1rem 1.5rem !important;
+            background: rgba(248, 81, 73, 0.05) !important;
+            color: white !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface pb-24 md:pb-0 min-h-screen">
+    <!-- Header -->
+    <header
+        class="fixed top-0 left-0 w-full h-20 z-50 bg-[#11131c]/95 backdrop-blur-xl border-b border-white/5 flex items-center justify-between px-6 md:px-12">
+        <div class="flex items-center gap-4">
+            <button onclick="document.getElementById('side-nav').classList.toggle('hidden')"
+                class="material-symbols-outlined text-brand-red cursor-pointer active:scale-95 md:hidden p-2 hover:bg-white/5 rounded-lg">menu</button>
+            <img src="LogoZarateAutos.png" alt="Zárate Autos" class="h-12 w-auto object-contain hidden sm:block">
+            <h1 class="text-xl font-bold tracking-tighter text-white uppercase font-headline">ZÁRATE AUTOS</h1>
+        </div>
+        <nav class="hidden md:flex gap-8 font-headline text-white uppercase text-[10px] font-bold items-center">
+            <button id="nav-top-view-dashboard" onclick="ui.showView('view-dashboard')"
+                class="text-brand-red font-bold hover:opacity-80 transition-opacity">Dashboard</button>
+            <button id="nav-top-view-stats" onclick="ui.showView('view-stats')"
+                class="text-white/60 hover:text-white transition-all">Estadísticas</button>
+            <button id="nav-top-view-billing" onclick="ui.showView('view-billing')"
+                class="px-4 py-1.5 bg-brand-red/10 border border-brand-red/30 rounded-full text-brand-red font-bold hover:bg-brand-red hover:text-white transition-all">Suscripción</button>
+            <button onclick="ui.logout()"
+                class="text-white/40 hover:text-brand-red transition-all border-l border-white/10 pl-8">SALIR</button>
+        </nav>
+    </header>
+
+    <div class="flex pt-20">
+        <!-- Sidebar -->
+        <aside id="side-nav"
+            class="hidden md:flex fixed md:sticky top-20 left-0 z-40 flex-col h-[calc(100vh-5rem)] w-full md:w-72 border-r border-white/5 bg-[#11131c] py-8">
+            <nav class="flex-1 space-y-1">
+                <button id="nav-side-view-dashboard" onclick="ui.showView('view-dashboard')"
+                    class="w-full flex items-center gap-4 px-8 py-4 text-brand-red bg-[#282933]/40 border-l-4 border-brand-red transition-all group">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-headline uppercase tracking-widest text-xs">Dashboard</span>
+                </button>
+                <button id="nav-side-view-stats" onclick="ui.showView('view-stats')"
+                    class="w-full flex items-center gap-4 px-8 py-4 text-white/40 hover:text-white hover:bg-white/5 transition-all group">
+                    <span class="material-symbols-outlined">insights</span>
+                    <span class="font-headline uppercase tracking-widest text-xs">Estadísticas</span>
+                </button>
+                <button id="nav-side-view-billing" onclick="ui.showView('view-billing')"
+                    class="w-full flex items-center gap-4 px-8 py-4 text-white/40 hover:text-white hover:bg-white/5 transition-all group">
+                    <span class="material-symbols-outlined">payments</span>
+                    <span class="font-headline uppercase tracking-widest text-xs">Suscripción</span>
+                </button>
+                <button id="nav-side-view-ads" onclick="ui.showView('view-ads')"
+                    class="w-full hidden items-center gap-4 px-8 py-4 text-white/40 hover:text-white hover:bg-white/5 transition-all group">
+                    <span class="material-symbols-outlined">campaign</span>
+                    <span class="font-headline uppercase tracking-widest text-xs">Publicidades</span>
+                </button>
+            </nav>
+            <div class="px-8 py-6 border-t border-white/5">
+                <button onclick="ui.logout()"
+                    class="flex items-center gap-4 text-white/20 hover:text-brand-red transition-all">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-headline uppercase tracking-widest text-[10px]">Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Dynamic Views -->
+        <div class="flex-1 min-h-screen">
+            <!-- DASHBOARD VIEW -->
+            <main id="view-dashboard" class="p-4 md:p-12 max-w-7xl mx-auto w-full flex flex-col">
+                <header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <h2 id="dashboard-agency-name"
+                            class="font-headline text-3xl md:text-5xl font-bold tracking-tighter text-white mb-2 uppercase italic">
+                            Zárate Autos</h2>
+                        <p class="text-slate-400 font-label tracking-widest uppercase text-[10px]">Gestión de Alto
+                            Rendimiento</p>
+                    </div>
+                    <button onclick="ui.showView('view-add')"
+                        class="shimmer h-14 px-10 rounded-full text-white font-headline font-bold text-xs tracking-widest uppercase flex items-center justify-center gap-3 shadow-2xl active:scale-95 transition-all">
+                        <span class="material-symbols-outlined">add_circle</span> NUEVA PUBLICACIÓN
+                    </button>
+                </header>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="glass-panel p-8 rounded-3xl border border-white/5">
+                        <p class="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-4">Unidades</p>
+                        <h3 id="stat-total" class="text-5xl font-headline font-black text-white tracking-tighter">0</h3>
+                    </div>
+                    <div class="glass-panel p-8 rounded-3xl border border-white/5">
+                        <p class="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-4">Valor Inventario
+                        </p>
+                        <div id="stat-value" class="flex flex-col">
+                            <span class="text-2xl font-headline font-black text-white">$ 0</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-8 rounded-3xl border border-white/5">
+                        <p id="dynamic-label"
+                            class="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-4">Interacciones
+                        </p>
+                        <div id="dynamic-value-container" class="flex items-center gap-3">
+                            <span class="text-4xl font-headline font-black text-white">0</span>
+                        </div>
+                    </div>
+                    <!-- BILLING QUICK ACCESS -->
+                    <div onclick="ui.showView('view-billing')"
+                        class="glass-panel p-8 rounded-3xl border-2 border-brand-red/20 cursor-pointer hover:bg-brand-red/5 transition-all group">
+                        <p class="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-4">Suscripción</p>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span id="dash-billing-plan"
+                                class="text-xl font-headline font-black text-white uppercase tracking-tighter">Cargando...</span>
+                            <div id="dash-billing-dot" class="w-2 h-2 rounded-full bg-slate-500"></div>
+                        </div>
+                        <p
+                            class="text-[8px] font-black text-brand-red uppercase tracking-widest flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Gestionar <span class="material-symbols-outlined text-xs">arrow_forward</span></p>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex gap-8 border-b border-white/5 mb-10 overflow-x-auto pb-4 custom-scrollbar">
+                    <button onclick="ui.setTab('ACTIVOS')" id="tab-ACTIVOS"
+                        class="tab-btn font-headline text-xs font-black tracking-[0.2em] uppercase pb-4 border-b-2 border-transparent text-white/40 hover:text-white transition-all whitespace-nowrap">Activos</button>
+                    <button onclick="ui.setTab('NO_ACTIVOS')" id="tab-NO_ACTIVOS"
+                        class="tab-btn font-headline text-xs font-black tracking-[0.2em] uppercase pb-4 border-b-2 border-transparent text-white/40 hover:text-white transition-all whitespace-nowrap">Histórico</button>
+                    <button onclick="ui.setTab('VENDIDOS')" id="tab-VENDIDOS"
+                        class="tab-btn font-headline text-xs font-black tracking-[0.2em] uppercase pb-4 border-b-2 border-transparent text-white/40 hover:text-white transition-all whitespace-nowrap">Vendidos</button>
+                </div>
+
+                <div id="inventory-list" class="space-y-8 pb-32"></div>
+            </main>
+
+            <!-- STATS VIEW -->
+            <main id="view-stats" class="hidden p-4 md:p-12 max-w-7xl mx-auto w-full">
+                <header class="mb-12">
+                    <h2
+                        class="font-headline text-5xl font-bold tracking-tighter text-white uppercase italic decoration-brand-red decoration-4 underline underline-offset-8">
+                        Analítica</h2>
+                </header>
+                <div id="stats-kpis" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pb-32">
+                    <div id="stats-global-container" class="space-y-6"></div>
+                    <div id="stats-agency-container" class="space-y-6"></div>
+                </div>
+            </main>
+
+            <!-- BILLING VIEW -->
+            <main id="view-billing" class="hidden p-4 md:p-12 max-w-5xl mx-auto w-full pb-32">
+                <div class="mb-12">
+                    <h2 class="font-headline text-5xl font-bold tracking-tighter text-white mb-2 uppercase italic">
+                        Suscripción</h2>
+                    <p class="text-slate-500 font-label tracking-widest uppercase text-[10px]">Gestión comercial y
+                        planes de publicación</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="lg:col-span-2 glass-panel p-10 rounded-[2.5rem] border border-white/5">
+                        <div class="flex justify-between items-start mb-10">
+                            <div>
+                                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Estado
+                                    del Plan</p>
+                                <div id="billing-status-badge"
+                                    class="px-4 py-2 bg-tertiary/10 text-tertiary rounded-full text-[10px] font-black uppercase tracking-[0.2em] flex items-center gap-2">
+                                    <span class="w-2 h-2 bg-tertiary rounded-full animate-pulse"></span> Activo
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Próximo
+                                    Cobro</p>
+                                <p id="billing-next-date"
+                                    class="text-white font-headline text-xl font-bold tracking-tighter">-- / -- / ----
+                                </p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-end">
+                                <p class="text-[10px] font-black text-white uppercase tracking-widest">Uso de Inventario
+                                </p>
+                                <p id="billing-slots-text" class="text-[10px] font-black text-brand-red uppercase">0 / 0
+                                    AUTOS</p>
+                            </div>
+                            <div class="h-4 w-full bg-white/5 rounded-full overflow-hidden p-1">
+                                <div id="billing-slots-bar"
+                                    class="h-full bg-brand-red rounded-full transition-all duration-1000"
+                                    style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="glass-panel p-10 rounded-[2.5rem] border border-white/5 flex flex-col justify-center items-center text-center">
+                        <span class="material-symbols-outlined text-6xl text-brand-red mb-4">verified_user</span>
+                        <h3 id="billing-current-plan"
+                            class="text-2xl font-headline font-black text-white uppercase tracking-tighter mb-1">
+                            Cargando...</h3>
+                        <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Plan Actual</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- PLAN 1 -->
+                    <div
+                        class="glass-panel p-8 rounded-[2rem] border border-white/5 flex flex-col hover:border-brand-red/30 transition-all">
+                        <h4 class="text-xl font-headline font-black text-white uppercase tracking-tighter mb-1">
+                            Individual</h4>
+                        <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-6">1 Auto</p>
+                        <div class="mb-10"><span
+                                class="text-4xl font-headline font-black text-white tracking-tighter">$2.900</span>
+                            <span class="text-[10px] text-slate-500 font-bold uppercase">/mes</span>
+                        </div>
+                        <button onclick="ui.checkout('PLAN_1')"
+                            class="w-full py-4 rounded-2xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-brand-red transition-all active:scale-95">Contratar</button>
+                    </div>
+                    <!-- PLAN 5 -->
+                    <div
+                        class="glass-panel p-8 rounded-[2rem] border-2 border-brand-red/20 flex flex-col relative overflow-hidden">
+                        <div
+                            class="absolute top-0 right-0 bg-brand-red px-4 py-1 text-[8px] font-black text-white uppercase rotate-45 translate-x-3 translate-y-3">
+                            POPULAR</div>
+                        <h4 class="text-xl font-headline font-black text-white uppercase tracking-tighter mb-1">Pack 5
+                        </h4>
+                        <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-6">5 Autos</p>
+                        <div class="mb-10"><span
+                                class="text-4xl font-headline font-black text-white tracking-tighter">$7.900</span>
+                            <span class="text-[10px] text-slate-500 font-bold uppercase">/mes</span>
+                        </div>
+                        <button onclick="ui.checkout('PLAN_5')"
+                            class="w-full py-4 rounded-2xl bg-brand-red text-white text-[10px] font-black uppercase tracking-widest shadow-xl shadow-brand-red/30 active:scale-95 transition-all">Contratar</button>
+                    </div>
+                    <!-- PLAN 15 -->
+                    <div
+                        class="glass-panel p-8 rounded-[2rem] border border-white/5 flex flex-col hover:border-brand-red/30 transition-all">
+                        <h4 class="text-xl font-headline font-black text-white uppercase tracking-tighter mb-1">Pack 15
+                        </h4>
+                        <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-6">15 Autos</p>
+                        <div class="mb-10"><span
+                                class="text-4xl font-headline font-black text-white tracking-tighter">$16.900</span>
+                            <span class="text-[10px] text-slate-500 font-bold uppercase">/mes</span>
+                        </div>
+                        <button onclick="ui.checkout('PLAN_15')"
+                            class="w-full py-4 rounded-2xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-brand-red transition-all active:scale-95">Contratar</button>
+                    </div>
+                    <!-- PLAN 50 -->
+                    <div
+                        class="glass-panel p-8 rounded-[2rem] border border-white/5 flex flex-col hover:border-brand-red/30 transition-all">
+                        <h4 class="text-xl font-headline font-black text-white uppercase tracking-tighter mb-1">Pack 50
+                        </h4>
+                        <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-6">50 Autos</p>
+                        <div class="mb-10"><span
+                                class="text-4xl font-headline font-black text-white tracking-tighter">$39.900</span>
+                            <span class="text-[10px] text-slate-500 font-bold uppercase">/mes</span>
+                        </div>
+                        <button onclick="ui.checkout('PLAN_50')"
+                            class="w-full py-4 rounded-2xl bg-white/5 text-white text-[10px] font-black uppercase tracking-widest hover:bg-brand-red transition-all active:scale-95">Contratar</button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ADS VIEW (SUPER ADMIN) -->
+            <main id="view-ads" class="hidden p-4 md:p-12 max-w-4xl mx-auto w-full pb-32">
+                <div class="mb-12">
+                    <h2
+                        class="font-headline text-5xl font-extrabold tracking-tighter text-white mb-2 uppercase italic decoration-brand-red decoration-4 underline underline-offset-8">
+                        Gestor de Publicidades</h2>
+                    <p class="text-slate-400 font-label tracking-widest uppercase text-[10px] mt-4">Administra las
+                        publicidades intercaladas</p>
+                </div>
+
+                <!-- Configuración de Frecuencia -->
+                <div
+                    class="glass-panel p-8 rounded-[2.5rem] border border-white/5 mb-10 flex flex-col md:flex-row gap-6 md:items-center justify-between">
+                    <div>
+                        <h3 class="font-headline font-bold text-white uppercase tracking-widest text-sm">Frecuencia de
+                            Aparición</h3>
+                        <p class="text-white/40 text-[10px] uppercase font-bold tracking-widest mt-1">Intercalar 1
+                            anuncio cada X vehículos</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <input type="number" id="ad-freq-input" value="6" min="1"
+                            class="w-20 h-12 bg-white/[0.03] border border-white/10 rounded-2xl px-4 text-white text-center text-sm font-bold tracking-widest outline-none focus:border-brand-red">
+                        <button onclick="ui.saveAdFrequency()"
+                            class="h-12 px-6 bg-white/5 rounded-2xl border border-white/5 text-white font-headline text-xs tracking-widest font-bold uppercase hover:bg-white/10 hover:border-white/20 active:scale-95 transition-all">Guardar</button>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10 border-t border-white/5 pt-10">
+                    <div>
+                        <h3 class="font-headline font-bold text-white uppercase tracking-widest text-xl">Listado de
+                            Publicidades</h3>
+                    </div>
+                    <button onclick="document.getElementById('modal-add-ad').classList.remove('hidden')"
+                        class="h-12 px-8 bg-brand-red rounded-full text-white font-headline text-xs tracking-widest font-bold uppercase shadow-2xl shadow-brand-red/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">add</span> Nueva Publicidad
+                    </button>
+                </div>
+                <!-- Modal de Nueva Publicidad -->
+                <div id="modal-add-ad" class="fixed inset-0 z-[200] hidden items-center justify-center p-4">
+                    <div class="absolute inset-0 bg-background/90 backdrop-blur-md"
+                        onclick="document.getElementById('modal-add-ad').classList.add('hidden')"></div>
+                    <div
+                        class="relative w-full max-w-2xl bg-[#1d1f29] border border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-2xl">
+                        <button onclick="document.getElementById('modal-add-ad').classList.add('hidden')"
+                            class="absolute top-8 right-8 text-white/40 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+
+                        <h3 class="font-headline font-bold text-white uppercase tracking-widest mb-2 text-xl">Nueva
+                            Publicidad</h3>
+                        <p class="text-white/40 text-[10px] uppercase font-bold tracking-widest mb-8">Registra un nuevo
+                            anuncio publicitario</p>
+
+                        <form id="form-add-ad" class="space-y-6" onsubmit="ui.submitAd(event)">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label
+                                        class="block text-[9px] font-black text-white/40 uppercase tracking-[0.3em] mb-3">Anunciante</label>
+                                    <input type="text" id="ad-name" placeholder="Ej: Seguros XYZ"
+                                        class="w-full h-14 bg-white/[0.03] border border-white/10 rounded-2xl px-6 text-white text-[10px] font-bold tracking-widest outline-none focus:border-brand-red">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-[9px] font-black text-white/40 uppercase tracking-[0.3em] mb-3">Target
+                                        URL (Link)</label>
+                                    <input type="url" id="ad-link" placeholder="https://ejemplo.com"
+                                        class="w-full h-14 bg-white/[0.03] border border-white/10 rounded-2xl px-6 text-white text-[10px] font-bold tracking-widest outline-none focus:border-brand-red">
+                                </div>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-[9px] font-black text-white/40 uppercase tracking-[0.3em] mb-3">Imagen
+                                    (Banner)</label>
+                                <input type="file" id="ad-image-file" accept="image/*"
+                                    class="w-full h-14 bg-white/[0.03] border border-white/10 rounded-2xl px-6 text-white/60 text-[10px] font-bold tracking-widest outline-none pt-4">
+                            </div>
+                            <button type="submit"
+                                class="mt-8 h-14 w-full px-10 bg-brand-red rounded-full text-white font-headline font-black uppercase tracking-widest text-xs shadow-2xl hover:scale-[1.02] active:scale-95 transition-all">Subir
+                                Publicidad</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Modal de Editar Publicidad -->
+                <div id="modal-edit-ad" class="fixed inset-0 z-[200] hidden items-center justify-center p-4">
+                    <div class="absolute inset-0 bg-background/90 backdrop-blur-md"
+                        onclick="document.getElementById('modal-edit-ad').classList.add('hidden')"></div>
+                    <div
+                        class="relative w-full max-w-2xl bg-[#1d1f29] border border-white/10 rounded-[2.5rem] p-8 md:p-12 shadow-2xl">
+                        <button onclick="document.getElementById('modal-edit-ad').classList.add('hidden')"
+                            class="absolute top-8 right-8 text-white/40 hover:text-white transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+
+                        <h3 class="font-headline font-bold text-white uppercase tracking-widest mb-2 text-xl">Editar
+                            Publicidad</h3>
+                        <p class="text-white/40 text-[10px] uppercase font-bold tracking-widest mb-8">Actualiza los
+                            datos del anunciante</p>
+
+                        <form id="form-edit-ad" class="space-y-6" onsubmit="ui.submitEditAd(event)">
+                            <input type="hidden" id="edit-ad-id">
+                            <div class="grid grid-cols-1 gap-6">
+                                <div>
+                                    <label
+                                        class="block text-[9px] font-black text-white/40 uppercase tracking-[0.3em] mb-3">Anunciante</label>
+                                    <input type="text" id="edit-ad-name" placeholder="Ej: Seguros XYZ"
+                                        class="w-full h-14 bg-white/[0.03] border border-white/10 rounded-2xl px-6 text-white text-[10px] font-bold tracking-widest outline-none focus:border-brand-red">
+                                </div>
+                                <div>
+                                    <label
+                                        class="block text-[9px] font-black text-white/40 uppercase tracking-[0.3em] mb-3">Target
+                                        URL (Link)</label>
+                                    <input type="url" id="edit-ad-link" placeholder="https://ejemplo.com"
+                                        class="w-full h-14 bg-white/[0.03] border border-white/10 rounded-2xl px-6 text-white text-[10px] font-bold tracking-widest outline-none focus:border-brand-red">
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="mt-8 h-14 w-full px-10 bg-brand-red rounded-full text-white font-headline font-black uppercase tracking-widest text-xs shadow-2xl hover:scale-[1.02] active:scale-95 transition-all">Guardar
+                                Cambios</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="ads-list" class="space-y-4">
+                    <!-- Ads se cargan aqui -->
+                </div>
+            </main>
+
+            <!-- ADD VIEW (WIZARD) -->
+            <main id="view-add" class="hidden p-4 md:px-12 max-w-4xl mx-auto w-full pb-32">
+                <!-- Keep existing wizard content or sync with admin.html structure if preferred -->
+                <!-- For now, keeping the logic but ensuring it matches dashboard.js expectations -->
+                <div class="mb-10 text-center">
+                    <h2 class="font-headline text-4xl font-black text-white mb-6 uppercase italic">Nueva Publicación
+                    </h2>
+                </div>
+                <form id="form-add-vehicle" class="space-y-12">
+                    <!-- Hidden Core Data -->
+                    <input type="hidden" id="add-make">
+                    <input type="hidden" id="add-model">
+                    <input type="hidden" id="add-year">
+                    <input type="hidden" id="add-condition" value="USADO">
+                    <input type="hidden" id="add-currency" value="USD">
+                    <input type="hidden" id="add-fuel" value="NAFTA">
+                    <input type="hidden" id="add-trans" value="MANUAL">
+                    <input type="hidden" id="add-type" value="SEDAN">
+
+                    <div id="step-1" class="animate-in space-y-8">
+                        <div class="glass-panel p-10 rounded-[2.5rem] border border-white/5 space-y-10">
+                            <div id="make-selection-display" class="space-y-4">
+                                <label
+                                    class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Marca</label>
+                                <input type="text" oninput="ui.renderMakes(this.value)"
+                                    class="w-full brand-model-input text-2xl font-black" placeholder="BUSCAR MARCA...">
+                                <div id="make-grid"
+                                    class="grid grid-cols-2 md:grid-cols-4 gap-4 max-h-60 overflow-y-auto custom-scrollbar">
+                                </div>
+                            </div>
+
+                            <div id="model-selection-display" class="hidden space-y-4">
+                                <label
+                                    class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Modelo</label>
+                                <input type="text"
+                                    oninput="ui.renderModels(document.getElementById('add-make').value, this.value)"
+                                    class="w-full brand-model-input text-2xl font-black" placeholder="BUSCAR MODELO...">
+                                <div id="model-grid"
+                                    class="grid grid-cols-2 md:grid-cols-4 gap-4 max-h-60 overflow-y-auto custom-scrollbar">
+                                </div>
+                            </div>
+
+                            <div id="type-selection-display" class="hidden space-y-4">
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Tipo de
+                                    Vehículo</label>
+                                <div id="type-grid"
+                                    class="grid grid-cols-2 md:grid-cols-4 gap-4 max-h-60 overflow-y-auto custom-scrollbar">
+                                </div>
+                                <button type="button" onclick="ui.backToModels()"
+                                    class="text-[10px] font-black text-slate-500 uppercase hover:text-brand-red">←
+                                    Volver a Modelos</button>
+                            </div>
+
+                            <div id="identity-details" class="hidden space-y-8">
+                                <div class="flex items-center gap-4 p-6 bg-white/5 rounded-2xl border border-white/5">
+                                    <span class="material-symbols-outlined text-brand-red text-3xl">verified</span>
+                                    <div>
+                                        <p id="selected-make-label"
+                                            class="text-white font-headline font-bold uppercase"></p>
+                                        <p id="selected-model-label"
+                                            class="text-slate-400 text-xs uppercase tracking-widest"></p>
+                                        <p id="selected-type-label"
+                                            class="text-slate-400 text-[10px] uppercase tracking-widest font-black"></p>
+                                    </div>
+                                    <button type="button" onclick="ui.backToTypes()"
+                                        class="ml-auto text-[10px] font-black text-slate-500 uppercase hover:text-brand-red">Cambiar</button>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <label
+                                        class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Versión
+                                        del Vehículo</label>
+                                    <input type="text" id="add-version"
+                                        class="w-full brand-model-input text-2xl font-black"
+                                        placeholder="EJ: 4X4 LIMITED, SE, TURBO...">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="ui.wizardStep(2)"
+                            class="w-full h-16 bg-brand-red text-white font-headline font-black uppercase tracking-widest text-sm rounded-full shadow-2xl active:scale-95 transition-all">Siguiente
+                            Paso</button>
+                    </div>
+
+                    <!-- STEP 2: DATOS TÉCNICOS -->
+                    <div id="step-2" class="hidden space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                        <div class="glass-panel p-10 rounded-[2.5rem] border border-white/5 space-y-10">
+                            <!-- Estado Primero -->
+                            <div class="space-y-4">
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Estado de
+                                    la unidad</label>
+                                <div class="flex gap-4">
+                                    <button type="button" id="pill-condition-USADO"
+                                        onclick="ui.setWizardPill('condition', 'USADO')"
+                                        class="pill-condition pleasant-pill flex-1 py-6 active">USADO</button>
+                                    <button type="button" id="pill-condition-NUEVO"
+                                        onclick="ui.setWizardPill('condition', 'NUEVO')"
+                                        class="pill-condition pleasant-pill flex-1 py-6">NUEVO (0KM)</button>
+                                </div>
+                            </div>
+
+                            <!-- Año y KM condicional -->
+                            <div id="used-vehicle-info" class="grid grid-cols-2 gap-8 pt-6 border-t border-white/5">
+                                <div class="space-y-4">
+                                    <label
+                                        class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Año</label>
+                                    <input type="number" id="add-year" value="2024"
+                                        class="w-full brand-model-input text-2xl font-black">
+                                </div>
+                                <div class="space-y-4">
+                                    <label
+                                        class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Kilómetros</label>
+                                    <input type="text" id="add-mileage" value="0" oninput="ui.handleNumberInput(this)"
+                                        class="w-full brand-model-input text-2xl font-black">
+                                </div>
+                            </div>
+
+                            <!-- Otros Detalles -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 pt-6 border-t border-white/5">
+                                <div class="space-y-4">
+                                    <label
+                                        class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Combustible</label>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button type="button" id="pill-fuel-NAFTA"
+                                            onclick="ui.setWizardPill('fuel', 'NAFTA')"
+                                            class="pill-fuel pleasant-pill active">Nafta</button>
+                                        <button type="button" id="pill-fuel-DIESEL"
+                                            onclick="ui.setWizardPill('fuel', 'DIESEL')"
+                                            class="pill-fuel pleasant-pill">Diesel</button>
+                                        <button type="button" id="pill-fuel-GNC"
+                                            onclick="ui.setWizardPill('fuel', 'GNC')"
+                                            class="pill-fuel pleasant-pill">GNC</button>
+                                        <button type="button" id="pill-fuel-HIBRIDO"
+                                            onclick="ui.setWizardPill('fuel', 'HIBRIDO')"
+                                            class="pill-fuel pleasant-pill">Híbrido</button>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <label
+                                        class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Transmisión</label>
+                                    <div class="flex gap-2">
+                                        <button type="button" id="pill-trans-MANUAL"
+                                            onclick="ui.setWizardPill('trans', 'MANUAL')"
+                                            class="pill-trans pleasant-pill active">Manual</button>
+                                        <button type="button" id="pill-trans-AUTOMATICA"
+                                            onclick="ui.setWizardPill('trans', 'AUTOMATICA')"
+                                            class="pill-trans pleasant-pill">Automática</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <button type="button" onclick="ui.wizardStep(1)"
+                                class="px-10 h-16 rounded-full bg-white/5 text-white font-headline font-black uppercase text-[10px] tracking-widest hover:bg-white/10 transition-all border border-white/10">Atrás</button>
+                            <button type="button" onclick="ui.wizardStep(3)"
+                                class="flex-1 h-16 bg-brand-red text-white font-headline font-black uppercase tracking-widest text-sm rounded-full shadow-2xl active:scale-95 transition-all">Siguiente
+                                Paso</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: PRECIO Y FOTOS -->
+                    <div id="step-3" class="hidden space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                        <div class="glass-panel p-10 rounded-[2.5rem] border border-white/5 space-y-10">
+                            <!-- Moneda Primero y Precios -->
+                            <div class="space-y-8">
+                                <div class="space-y-4">
+                                    <label
+                                        class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Moneda</label>
+                                    <div class="flex gap-4 max-w-sm">
+                                        <button type="button" id="pill-currency-USD"
+                                            onclick="ui.setWizardPill('currency', 'USD')"
+                                            class="pill-currency pleasant-pill flex-1 py-4 active">USD
+                                            (Dólares)</button>
+                                        <button type="button" id="pill-currency-ARS"
+                                            onclick="ui.setWizardPill('currency', 'ARS')"
+                                            class="pill-currency pleasant-pill flex-1 py-4">ARS (Pesos)</button>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <div class="space-y-4">
+                                        <label
+                                            class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Precio
+                                            Venta (Público)</label>
+                                        <div class="relative">
+                                            <span
+                                                class="absolute left-6 top-1/2 -translate-y-1/2 text-2xl font-black text-slate-500">$</span>
+                                            <input type="text" id="add-price" oninput="ui.handlePriceInput(this)"
+                                                class="w-full brand-model-input text-4xl font-black pl-12"
+                                                placeholder="0,00">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <label
+                                            class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Precio
+                                            Compra (Interno)</label>
+                                        <div class="relative">
+                                            <span
+                                                class="absolute left-6 top-1/2 -translate-y-1/2 text-2xl font-black text-slate-500 text-opacity-50">$</span>
+                                            <input type="text" id="add-purchase-price"
+                                                oninput="ui.handlePriceInput(this)"
+                                                class="w-full brand-model-input text-4xl font-black pl-12 text-slate-400"
+                                                placeholder="0,00">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 pt-6 border-t border-white/5">
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Notas
+                                    Adicionales</label>
+                                <textarea id="add-notes" class="w-full brand-model-input text-sm h-24 no-scrollbar"
+                                    placeholder="Más detalles para el comprador..."></textarea>
+                            </div>
+
+                            <!-- Fotos -->
+                            <div class="space-y-6 pt-6 border-t border-white/5">
+                                <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Galería
+                                    de Imágenes</label>
+                                <div id="photo-previews" class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                                    <label
+                                        class="border-2 border-dashed border-white/10 rounded-2xl aspect-square flex flex-col items-center justify-center cursor-pointer hover:bg-brand-red/5 transition-all group">
+                                        <span
+                                            class="material-symbols-outlined text-brand-red text-4xl group-hover:scale-110 transition-all">add_a_photo</span>
+                                        <input type="file" id="input-photos" class="hidden" multiple accept="image/*"
+                                            onchange="ui.handleImageUpload(this.files)">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <button type="button" onclick="ui.wizardStep(2)"
+                                class="px-10 h-16 rounded-full bg-white/5 text-white font-headline font-bold uppercase text-[10px] tracking-widest hover:bg-white/10 transition-all border border-white/10">Atrás</button>
+                            <button type="button" onclick="ui.submitVehicle(event)"
+                                class="flex-1 h-16 bg-gradient-to-r from-brand-red to-orange-500 text-white font-headline font-black uppercase tracking-widest text-sm rounded-full shadow-2xl active:scale-95 transition-all">Publicar
+                                Ahora</button>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <!-- Bottom Nav Mobile -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 w-full h-20 bg-[#11131c] z-50 border-t border-white/10 flex justify-around items-center px-4">
+        <button id="nav-bottom-view-dashboard" onclick="ui.showView('view-dashboard')"
+            class="flex flex-col items-center justify-center text-brand-red flex-1">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[8px] font-black uppercase tracking-widest mt-1">Dash</span>
+        </button>
+        <button id="nav-bottom-view-stats" onclick="ui.showView('view-stats')"
+            class="flex flex-col items-center justify-center text-slate-500 flex-1">
+            <span class="material-symbols-outlined">insights</span>
+            <span class="text-[8px] font-black uppercase tracking-widest mt-1">Stats</span>
+        </button>
+        <button id="nav-bottom-view-billing" onclick="ui.showView('view-billing')"
+            class="flex flex-col items-center justify-center text-slate-500 flex-1">
+            <span class="material-symbols-outlined">payments</span>
+            <span class="text-[8px] font-black uppercase tracking-widest mt-1">Plan</span>
+        </button>
+        <button id="nav-bottom-view-ads" onclick="ui.showView('view-ads')"
+            class="hidden flex-col items-center justify-center text-slate-500 flex-1">
+            <span class="material-symbols-outlined">campaign</span>
+            <span class="text-[8px] font-black uppercase tracking-widest mt-1">Ads</span>
+        </button>
+    </nav>
+
+    <script src="dashboard.js?v=4006"></script>
+</body>
+
+</html>

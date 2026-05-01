@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ZÁRATE AUTOS | Inventario</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <style>
+        body { background-color: #11131c; color: #e1e1ef; font-family: 'Inter', sans-serif; min-height: 100dvh; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(40, 41, 51, 0.6); backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .filter-pill { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s; }
+        .filter-pill:hover { background: rgba(255, 255, 255, 0.06); border-color: #fe554d; }
+        .filter-pill.active { background: rgba(254, 85, 77, 0.1); border-color: #fe554d; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            width: 14rem;
+            background: rgba(40, 41, 51, 0.98);
+            backdrop-filter: blur(30px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.7);
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+        }
+        .dropdown-menu.active { display: flex !important; opacity: 1 !important; visibility: visible !important; animation: fadeInZoom 0.2s ease-out; }
+
+        @keyframes fadeInZoom {
+            from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slideUp 0.3s ease-out forwards; }
+        .rounded-t-3xl {
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+        }
+        .btn-pill-active {
+            background-color: #fe554d !important;
+            color: #ffffff !important;
+            opacity: 1 !important;
+            box-shadow: 0 4px 12px rgba(254, 85, 77, 0.4) !important;
+        }
+        /* Overrides para contraste */
+        .text-on-primary { color: rgb(248 247 247) !important; }
+        .text-\[\#690007\] { color: rgb(255 255 255) !important; }
+        
+        /* Detección de orientación */
+        img.landscape { object-fit: contain !important; }
+        img.portrait { object-fit: contain !important; }
+
+        .bg-surface-container-high {
+            --tw-bg-opacity: 1;
+            background-color: unset !important;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#191b24]/80 backdrop-blur-md border-b border-white/5">
+        <div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">menu</span>
+                <h1 class="text-2xl font-bold tracking-tighter text-white uppercase font-headline">ZÁRATE AUTOS</h1>
+            </div>
+            <div id="results-count" class="hidden md:block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold text-primary uppercase tracking-[0.2em]">
+                Cargando Unidades...
+            </div>
+            <button onclick="window.location.href='/admin/login.html'" class="bg-[#fe554d] text-[#690007] px-4 py-1.5 rounded-md text-xs font-bold tracking-widest hover:scale-95 transition-transform duration-150 uppercase">INGRESAR</button>
+        </div>
+    </header>
+
+    <!-- Barra de Filtros Cockpit (Responsive - Sin Scroll Horizontal) -->
+    <div class="fixed top-[65px] left-0 right-0 z-40 bg-[#11131c]/90 backdrop-blur-2xl border-b border-white/5 py-3 transition-all duration-300 overflow-visible">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center gap-2 md:overflow-visible">
+            <div class="relative custom-dropdown" id="dropdown-make">
+                <button onclick="ui.toggleDropdown('make', event)" class="filter-pill px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-2 whitespace-nowrap"><span id="label-make">MARCA</span> <span class="material-symbols-outlined text-xs opacity-40 dropdown-arrow">expand_more</span></button>
+                <div id="menu-make" class="dropdown-menu"><div class="p-2 custom-scrollbar max-h-60 overflow-y-auto" id="list-make"></div></div>
+            </div>
+            <div class="relative custom-dropdown" id="dropdown-model">
+                <button onclick="ui.toggleDropdown('model', event)" class="filter-pill px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-2 whitespace-nowrap"><span id="label-model">MODELO</span> <span class="material-symbols-outlined text-xs opacity-40 dropdown-arrow">expand_more</span></button>
+                <div id="menu-model" class="dropdown-menu"><div class="p-2 custom-scrollbar max-h-60 overflow-y-auto" id="list-model"></div></div>
+            </div>
+            <div class="relative custom-dropdown" id="dropdown-type">
+                <button onclick="ui.toggleDropdown('type', event)" class="filter-pill px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-2 whitespace-nowrap"><span id="label-type">TIPO</span> <span class="material-symbols-outlined text-xs opacity-40 dropdown-arrow">expand_more</span></button>
+                <div id="menu-type" class="dropdown-menu">
+                    <div class="p-2 text-[10px] font-bold text-white uppercase tracking-widest">
+                        <button onclick="ui.selectOption('type', 'AUTO', 'AUTO')" class="w-full text-left px-4 py-2 hover:bg-white/5">AUTO</button>
+                        <button onclick="ui.selectOption('type', 'SUV', 'SUV')" class="w-full text-left px-4 py-2 hover:bg-white/5">SUV</button>
+                        <button onclick="ui.selectOption('type', 'CAMIONETA', 'CAMIONETA')" class="w-full text-left px-4 py-2 hover:bg-white/5">CAMIONETA</button>
+                        <button onclick="ui.selectOption('type', 'MOTO', 'MOTO')" class="w-full text-left px-4 py-2 hover:bg-white/5">MOTO</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Separador Visual (Oculto en mobile si wrap es agresivo) -->
+            <div class="h-6 w-px bg-white/10 mx-2 hidden lg:block"></div>
+
+            <!-- Botones de Estado -->
+            <div class="flex bg-white/5 rounded-full p-1 border border-white/10 shrink-0">
+                <button id="pill-condition-NUEVO" onclick="ui.selectOption('condition', 'NUEVO', 'NUEVO')" class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Nuevo</button>
+                <button id="pill-condition-USADO" onclick="ui.selectOption('condition', 'USADO', 'USADO')" class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Usado</button>
+            </div>
+
+            <!-- Botones de Transmisión -->
+            <div class="flex bg-white/5 rounded-full p-1 border border-white/10 shrink-0">
+                <button id="pill-trans-MANUAL" onclick="ui.selectOption('trans', 'MANUAL', 'MANUAL')" class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Manual</button>
+                <button id="pill-trans-AUTOMATICA" onclick="ui.selectOption('trans', 'AUTOMATICA', 'AUTO')" class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Auto</button>
+            </div>
+
+            <!-- Botones de Combustible -->
+            <div class="flex bg-white/5 rounded-full p-1 border border-white/10 shrink-0">
+                <button id="pill-fuel-NAFTA" onclick="ui.selectOption('fuel', 'NAFTA', 'NAFTA')" class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Nafta</button>
+                <button id="pill-fuel-DIESEL" onclick="ui.selectOption('fuel', 'DIESEL', 'DIESEL')" class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Diesel</button>
+                <button id="pill-fuel-HIBRIDO" onclick="ui.selectOption('fuel', 'HIBRIDO', 'HIBRIDO')" class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Híb</button>
+                <button id="pill-fuel-ELECTRICO" onclick="ui.selectOption('fuel', 'ELECTRICO', 'ELECTRICO')" class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Elec</button>
+            </div>
+
+            <div class="relative custom-dropdown" id="dropdown-price">
+                <button onclick="ui.toggleDropdown('price', event)" class="filter-pill px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-2 whitespace-nowrap"><span id="label-price">PRECIO</span> <span class="material-symbols-outlined text-xs opacity-40 dropdown-arrow">expand_more</span></button>
+                <div id="menu-price" class="dropdown-menu">
+                    <div class="p-2 text-[10px] font-bold text-white uppercase tracking-widest">
+                        <button onclick="ui.selectOption('price', 15000000, 'HASTA 15M')" class="w-full text-left px-4 py-2 hover:bg-white/5">HASTA 15M</button>
+                        <button onclick="ui.selectOption('price', 30000000, 'HASTA 30M')" class="w-full text-left px-4 py-2 hover:bg-white/5">HASTA 30M</button>
+                        <button onclick="ui.selectOption('price', 50000000, 'HASTA 50M')" class="w-full text-left px-4 py-2 hover:bg-white/5">HASTA 50M</button>
+                        <button onclick="ui.selectOption('price', 80000000, 'HASTA 80M')" class="w-full text-left px-4 py-2 hover:bg-white/5">HASTA 80M</button>
+                        <button onclick="ui.selectOption('price', 999999999, 'TODOS')" class="w-full text-left px-4 py-2 hover:bg-white/5">TODOS LOS PRECIOS</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón Limpiar con Nuevo Ícono -->
+            <button onclick="ui.resetFilters()" class="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-white/5 border border-white/5 text-white/30 hover:text-primary transition-colors" title="Limpiar Filtros">
+                <span class="material-symbols-outlined text-sm">filter_alt_off</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 right-0 z-[60] bg-[#1d1f29]/95 backdrop-blur-xl border-t border-white/5 md:hidden px-6 py-4 flex justify-around items-center rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+        <button onclick="ui.shareInventory()" class="flex flex-col items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform">share</span>
+            <span class="text-[9px] font-bold uppercase tracking-[0.2em]">Compartir</span>
+        </button>
+        <button onclick="ui.resetFilters()" class="flex flex-col items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined text-2xl group-active:scale-90 transition-transform">filter_alt_off</span>
+            <span class="text-[9px] font-bold uppercase tracking-[0.2em]">Limpiar</span>
+        </button>
+    </nav>
+
+    <!-- Modal Filtros Avanzados (Mobile Bottom Sheet) -->
+    <div id="advanced-filter-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-background/80 backdrop-blur-md" onclick="ui.closeAdvancedFilters()"></div>
+        <div class="absolute bottom-0 inset-x-0 bg-[#282933] rounded-t-[2.5rem] shadow-[0_-24px_48px_rgba(0,0,0,0.5)] flex flex-col max-h-[85vh] overflow-hidden translate-y-full transition-transform duration-300" id="advanced-filter-content">
+            <div class="flex justify-center py-4"><div class="w-12 h-1.5 bg-white/10 rounded-full opacity-50"></div></div>
+            <div class="px-8 pb-4 flex justify-between items-center">
+                <h2 class="font-headline text-2xl font-bold tracking-tight text-white uppercase">Filtros Avanzados</h2>
+                <button onclick="ui.closeAdvancedFilters()" class="p-2 rounded-full bg-white/5 active:scale-90 transition-transform text-white"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="px-8 py-2 overflow-y-auto custom-scrollbar space-y-10 pb-20">
+                <!-- Marca -->
+                <section>
+                    <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Marca</label>
+                    <div id="adv-list-make" class="grid grid-cols-4 gap-2"></div>
+                </section>
+                
+                <!-- Tipo de Vehículo -->
+                <section>
+                    <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Tipo de Vehículo</label>
+                    <div class="grid grid-cols-3 gap-2 text-[10px]">
+                        <button onclick="ui.selectOption('type', 'AUTO', 'AUTO')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-primary/50 transition-all uppercase">Auto</button>
+                        <button onclick="ui.selectOption('type', 'MOTO', 'MOTO')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-primary/50 transition-all uppercase">Moto</button>
+                        <button onclick="ui.selectOption('type', 'SUV', 'SUV')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-primary/50 transition-all uppercase">SUV</button>
+                        <button onclick="ui.selectOption('type', 'CAMIONETA', 'CAMIONETA')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-primary/50 transition-all uppercase">Camioneta</button>
+                        <button onclick="ui.selectOption('type', 'CUATRI', 'CUATRI')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-primary/50 transition-all uppercase">Cuatri</button>
+                        <button onclick="ui.selectOption('type', 'MONOPATIN', 'MONOPATIN')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 hover:border-primary/50 transition-all uppercase">Monopatín</button>
+                    </div>
+                </section>
+
+                <!-- Estado y Transmisión -->
+                <div class="grid grid-cols-2 gap-6">
+                    <section>
+                        <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Estado</label>
+                        <div class="flex gap-2">
+                            <button id="adv-cond-new" onclick="ui.selectOption('condition', 'NUEVO', 'NUEVO')" class="flex-1 py-2 bg-surface-container-lowest rounded-lg border border-white/5 text-[10px] uppercase font-bold">Nuevo</button>
+                            <button id="adv-cond-used" onclick="ui.selectOption('condition', 'USADO', 'USADO')" class="flex-1 py-2 bg-surface-container-lowest rounded-lg border border-white/5 text-[10px] uppercase font-bold">Usado</button>
+                        </div>
+                    </section>
+                    <section>
+                        <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Transmisión</label>
+                        <div class="flex gap-2">
+                            <button onclick="ui.selectOption('trans', 'MANUAL', 'MANUAL')" class="flex-1 py-2 bg-surface-container-lowest rounded-lg border border-white/5 text-[10px] uppercase font-bold">Manual</button>
+                            <button onclick="ui.selectOption('trans', 'AUTOMATICA', 'AUTO')" class="flex-1 py-2 bg-surface-container-lowest rounded-lg border border-white/5 text-[10px] uppercase font-bold">Auto</button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Combustión -->
+                <section>
+                    <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-4">Motorización</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="ui.selectOption('fuel', 'NAFTA', 'NAFTA')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 text-[10px] uppercase font-bold">Nafta</button>
+                        <button onclick="ui.selectOption('fuel', 'DIESEL', 'DIESEL')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 text-[10px] uppercase font-bold">Diesel</button>
+                        <button onclick="ui.selectOption('fuel', 'HIBRIDO', 'HIBRIDO')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 text-[10px] uppercase font-bold text-primary">Híbrido</button>
+                        <button onclick="ui.selectOption('fuel', 'ELECTRICO', 'ELECTRICO')" class="py-2 bg-surface-container-lowest rounded-lg border border-white/5 text-[10px] uppercase font-bold text-primary">Eléctrico</button>
+                    </div>
+                </section>
+            </div>
+            <div class="p-8 grid grid-cols-2 gap-4 border-t border-white/5 bg-white/[0.02] mt-auto">
+                <button onclick="ui.resetFilters()" class="py-4 rounded-xl border border-outline-variant/40 text-[11px] font-bold uppercase tracking-widest hover:bg-white/5 text-white">Limpiar</button>
+                <button onclick="ui.closeAdvancedFilters()" class="py-4 rounded-xl bg-primary text-on-primary text-[11px] font-bold uppercase tracking-widest shadow-xl shadow-primary/30">Aplicar</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="pt-32 md:pt-44 pb-32 md:pb-24 px-6 max-w-7xl mx-auto">
+        <div class="md:hidden mb-8 text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.3em] text-center bg-white/5 py-2 rounded-full border border-white/5">
+            <span id="results-count-mob" class="text-primary">0</span> Unidades encontradas
+        </div>
+        <div id="vehicle-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16"></div>
+    </main>
+
+    <div id="vehicle-modal" class="fixed inset-0 z-[100] hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-background/95 backdrop-blur-xl" onclick="ui.closeModal()"></div>
+        <div id="modal-content" class="relative w-full z-[110]"></div>
+    </div>
+
+    <script src="app.js?v=900"></script>
+</body>
+</html>

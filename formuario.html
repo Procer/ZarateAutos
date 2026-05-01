@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Nueva Publicación | VELOCITY ADMIN</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed-variant": "#93000d",
+                        "surface-container-low": "#191b24",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#81f6e8",
+                        "on-primary-fixed": "#410002",
+                        "on-secondary-container": "#b7b5b4",
+                        "background": "#11131c",
+                        "surface-variant": "#32343e",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-container": "#1d1f29",
+                        "on-surface": "#e1e1ef",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "outline": "#aa8985",
+                        "outline-variant": "#5b403d",
+                        "on-tertiary-fixed": "#00201d",
+                        "primary-fixed": "#ffdad6",
+                        "primary-container": "#fe554d",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-container-highest": "#32343e",
+                        "secondary": "#c8c6c5",
+                        "on-surface-variant": "#e3beba",
+                        "inverse-primary": "#b72121",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-primary-container": "#5c0005",
+                        "surface": "#11131c",
+                        "surface-bright": "#373943",
+                        "tertiary-container": "#13a296",
+                        "tertiary": "#62d9cc",
+                        "surface-container-high": "#282933",
+                        "on-primary": "#690007",
+                        "on-background": "#e1e1ef",
+                        "primary": "#ffb4ac",
+                        "on-secondary": "#303030",
+                        "inverse-surface": "#e1e1ef",
+                        "surface-dim": "#11131c",
+                        "on-tertiary": "#003732",
+                        "on-tertiary-container": "#00302b",
+                        "tertiary-fixed-dim": "#62d9cc",
+                        "surface-tint": "#ffb4ac",
+                        "surface-container-lowest": "#0c0e17",
+                        "inverse-on-surface": "#2e303a",
+                        "secondary-container": "#474746",
+                        "secondary-fixed": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "on-error": "#690005"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(40, 41, 51, 0.4);
+            backdrop-filter: blur(20px);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-bottom: 2px solid #F85149 !important;
+            box-shadow: 0 4px 12px -4px rgba(248, 81, 73, 0.2);
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+
+        /* Estilos para los nuevos botones agradables */
+        .pleasant-btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pleasant-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 1rem;
+            border-radius: 1rem;
+            background: rgba(248, 81, 73, 0.05);
+            /* Fondo sutil rojo */
+            border: 1px solid #F85149;
+            /* Borde rojo */
+            color: white;
+            /* Texto blanco */
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        .pleasant-btn:hover {
+            background: rgba(248, 81, 73, 0.15);
+            box-shadow: 0 0 15px rgba(248, 81, 73, 0.2);
+        }
+
+        input[type="radio"]:checked+.pleasant-btn {
+            background: #F85149;
+            border-color: #F85149;
+            color: white;
+            box-shadow: 0 10px 20px -3px rgba(248, 81, 73, 0.4);
+        }
+
+        .pleasant-btn .material-symbols-outlined {
+            font-size: 1.5rem;
+        }
+
+        /* Estilo para los inputs que actúan como "botones" */
+        .brand-model-input {
+            border: 1px solid #F85149 !important;
+            border-radius: 1rem !important;
+            padding: 1rem 1.5rem !important;
+            background: rgba(248, 81, 73, 0.05) !important;
+            color: white !important;
+            font-family: 'Space Grotesk', sans-serif !important;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body selection:bg-primary/30 min-h-screen flex">
+    <!-- Sidebar Navigation -->
+    <aside
+        class="hidden md:flex flex-col h-screen w-72 border-r border-[#5b403d]/15 bg-[#11131c] fixed left-0 top-0 z-40">
+        <div class="flex flex-col h-full py-8">
+            <div class="px-6 mb-10">
+                <div class="flex items-center gap-4 mb-2">
+                    <div
+                        class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant/20">
+                        <img alt="User" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXXCqbPiPBqOWFWNT4wgUgiSJ0tbOJYuRN2VjMwoeFgDeBZQ0B_ikBzCBJpE6xgeRPBGuAf_S2do7pnPorhNLpuAe9EHHaV0Ipl2uKPhlg6F-Jw4xxLPmJP139kG1Fuu1cwygJDoUAve9IvZ5bYdybUlBR4z9lR3p6cvhEmnAdzN6UhywBMLYNSkCAaMPi17Y_1JfVPcgD6EADg-a7beXUudMTXn17KcY1fIsLp6u_m1CzEaVPb1xUwY3GxN8qdm-eghMlMIg0x_U" />
+                    </div>
+                    <div>
+                        <h3 class="font-headline font-bold text-white text-sm tracking-tight uppercase">Centro de Mando
+                        </h3>
+                        <p class="text-[10px] text-slate-500 font-label tracking-widest uppercase">Operaciones Globales
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 space-y-2">
+                <a class="group flex items-center px-6 py-4 bg-[#282933]/40 border-l-4 border-[#F85149] text-white backdrop-blur-md transition-all duration-200 ease-in-out"
+                    href="#">
+                    <span class="material-symbols-outlined mr-4 text-[#F85149]">directions_car</span>
+                    <span class="font-headline uppercase tracking-widest text-xs">Inventario</span>
+                </a>
+                <a class="group flex items-center px-6 py-4 text-slate-500 hover:text-slate-200 hover:bg-[#282933]/20 transition-all duration-200 ease-in-out"
+                    href="#">
+                    <span class="material-symbols-outlined mr-4">insights</span>
+                    <span class="font-headline uppercase tracking-widest text-xs">Análisis</span>
+                </a>
+                <a class="group flex items-center px-6 py-4 text-slate-500 hover:text-slate-200 hover:bg-[#282933]/20 transition-all duration-200 ease-in-out"
+                    href="#">
+                    <span class="material-symbols-outlined mr-4">publish</span>
+                    <span class="font-headline uppercase tracking-widest text-xs">Mercado</span>
+                </a>
+                <a class="group flex items-center px-6 py-4 text-slate-500 hover:text-slate-200 hover:bg-[#282933]/20 transition-all duration-200 ease-in-out"
+                    href="#">
+                    <span class="material-symbols-outlined mr-4">settings</span>
+                    <span class="font-headline uppercase tracking-widest text-xs">Configuración</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="flex-1 md:ml-72 flex flex-col min-h-screen relative">
+        <!-- Top App Bar -->
+        <header
+            class="fixed top-0 right-0 left-0 md:left-72 z-50 bg-[#11131c]/80 backdrop-blur-xl shadow-[0px_24px_48px_-12px_rgba(17,19,28,0.5)]">
+            <div class="flex justify-between items-center px-6 py-4 w-full">
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden text-white active:scale-95 cursor-pointer">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <h1 class="font-headline text-2xl font-bold tracking-tighter text-[#F85149] uppercase">VELOCITY
+                        ADMIN</h1>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="hidden sm:flex gap-8">
+                        <span
+                            class="text-[#F85149] font-bold font-headline text-xs tracking-widest uppercase cursor-pointer">NUEVA
+                            PUBLICACIÓN</span>
+                        <span
+                            class="text-slate-400 hover:bg-[#282933]/60 transition-all duration-300 font-headline text-xs tracking-widest uppercase cursor-pointer px-2">LISTADO</span>
+                    </div>
+                    <div
+                        class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 cursor-pointer active:scale-95">
+                        <img alt="Admin Profile" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh8Evn-8_p1lruYR__4YWau3LUO6ENbOem4_5Ye_SUNQt-VdxosYylW1XQ9G61yB77CFwQgldm0CAvQ54NYrhY0l7jy-gFHjSMme19r2ISRQvP8ZecxoXC1KxkUHPTxCqE3du5Cgesgi6zzXdsA3ijqDLzejUhU4z078B50UFLm717FRu_wq3-hsgahBggjPbp9oeQyIoT2pzyYqwMDcZwwgXLKBilQu9QsyF7pjf4xF7VwuJ_OF3MiFnxKNpnKWm_9__OD_N8YtA" />
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Form Content -->
+        <div class="pt-24 pb-32 px-6 md:px-12 max-w-6xl mx-auto w-full">
+            <div class="mb-12">
+                <h2 class="font-headline text-4xl font-extrabold tracking-tighter text-white mb-2 uppercase">Publicar
+                    Vehículo</h2>
+                <div class="h-1 w-20 bg-[#F85149]"></div>
+            </div>
+
+            <form class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Main Form (Left Column) -->
+                <div class="lg:col-span-8 space-y-10">
+                    <!-- General Information -->
+                    <section class="glass-panel p-8 rounded-2xl relative overflow-hidden border border-white/5">
+                        <h3 class="font-headline text-xs font-bold tracking-[0.2em] text-[#F85149] uppercase mb-10">
+                            Identidad del Vehículo</h3>
+
+                        <div class="space-y-10">
+                            <!-- Marca y Modelo con Texto Blanco Potente -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="group">
+                                    <label
+                                        class="block font-label text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-4 group-focus-within:text-[#F85149]">Marca</label>
+                                    <input
+                                        class="w-full brand-model-input text-2xl font-bold placeholder:text-white/10 transition-all outline-none"
+                                        placeholder="TOYOTA" type="text" />
+                                </div>
+                                <div class="group">
+                                    <label
+                                        class="block font-label text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-4 group-focus-within:text-[#F85149]">Modelo</label>
+                                    <input
+                                        class="w-full brand-model-input text-2xl font-bold placeholder:text-white/10 transition-all outline-none"
+                                        placeholder="HILUX" type="text" />
+                                </div>
+                            </div>
+
+                            <!-- Estado de la unidad (Botones Agradables) -->
+                            <div class="space-y-4">
+                                <label
+                                    class="block font-label text-[10px] uppercase font-bold tracking-widest text-slate-500">Estado
+                                    de la unidad</label>
+                                <div class="pleasant-btn-group">
+                                    <label class="flex-1">
+                                        <input type="radio" name="estado" value="usado" class="hidden" checked>
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">history</span>
+                                            Usado
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="estado" value="nuevo" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">new_releases</span>
+                                            Nuevo (0km)
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Combustión (Botones Agradables) -->
+                            <div class="space-y-4">
+                                <label
+                                    class="block font-label text-[10px] uppercase font-bold tracking-widest text-slate-500">Tipo
+                                    de Combustión</label>
+                                <div class="pleasant-btn-group">
+                                    <label class="flex-1">
+                                        <input type="radio" name="combustion" value="nafta" class="hidden" checked>
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">local_gas_station</span>
+                                            Nafta
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="combustion" value="diesel" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">oil_barrel</span>
+                                            Diesel
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="combustion" value="hibrido" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">electric_car</span>
+                                            Híbrido
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="combustion" value="gnc" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">propane_tank</span>
+                                            GNC
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Transmisión (Botones Agradables) -->
+                            <div class="space-y-4">
+                                <label
+                                    class="block font-label text-[10px] uppercase font-bold tracking-widest text-slate-500">Transmisión</label>
+                                <div class="pleasant-btn-group">
+                                    <label class="flex-1">
+                                        <input type="radio" name="transmision" value="manual" class="hidden" checked>
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">settings_input_component</span>
+                                            Manual
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="transmision" value="automatica" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">precision_manufacturing</span>
+                                            Automática
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Tipo de Vehículo (Botones Agradables) -->
+                            <div class="space-y-4">
+                                <label
+                                    class="block font-label text-[10px] uppercase font-bold tracking-widest text-slate-500">Tipo
+                                    de Vehículo</label>
+                                <div class="pleasant-btn-group">
+                                    <label class="flex-1">
+                                        <input type="radio" name="tipo" value="sedan" class="hidden" checked>
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">directions_car</span>
+                                            Sedán
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="tipo" value="suv" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">minor_crash</span>
+                                            SUV
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="tipo" value="pickup" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">airport_shuttle</span>
+                                            Pickup
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="tipo" value="hatchback" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">car_repair</span>
+                                            Hatch
+                                        </div>
+                                    </label>
+                                    <label class="flex-1">
+                                        <input type="radio" name="tipo" value="coupe" class="hidden">
+                                        <div class="pleasant-btn">
+                                            <span class="material-symbols-outlined">sports_motorsports</span>
+                                            Coupé
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Moneda y Precio -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-white/5 pt-10">
+                                <div class="space-y-4">
+                                    <label
+                                        class="block font-label text-[10px] uppercase font-bold tracking-widest text-slate-500">Moneda</label>
+                                    <div class="pleasant-btn-group max-w-xs">
+                                        <label class="flex-1">
+                                            <input type="radio" name="moneda" value="usd" class="hidden" checked>
+                                            <div class="pleasant-btn">
+                                                USD
+                                            </div>
+                                        </label>
+                                        <label class="flex-1">
+                                            <input type="radio" name="moneda" value="ars" class="hidden">
+                                            <div class="pleasant-btn">
+                                                ARS
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="group">
+                                    <label
+                                        class="block font-label text-[10px] uppercase font-bold tracking-widest text-slate-500 mb-2 group-focus-within:text-[#F85149]">Precio
+                                        de Venta</label>
+                                    <input
+                                        class="w-full bg-transparent border-0 border-b-2 border-white/10 py-4 text-white font-headline text-3xl font-bold transition-all focus:border-[#F85149] outline-none"
+                                        placeholder="0" type="number" />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Image Management -->
+                    <section class="glass-panel p-8 rounded-2xl border border-white/5">
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="font-headline text-xs font-bold tracking-[0.2em] text-[#F85149] uppercase">
+                                Gestión de Imágenes</h3>
+                            <span class="text-[10px] font-label text-slate-500 tracking-widest uppercase">MÁX. 12
+                                FOTOS</span>
+                        </div>
+                        <div
+                            class="border-2 border-dashed border-white/5 rounded-2xl p-12 flex flex-col items-center justify-center text-center group hover:border-[#F85149]/50 transition-all bg-surface-container-lowest/20">
+                            <div
+                                class="w-20 h-20 rounded-full bg-surface-container-high flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-[#F85149] text-4xl">add_a_photo</span>
+                            </div>
+                            <p class="font-headline text-white font-bold text-lg mb-2">Sube las fotos de la unidad</p>
+                            <p class="font-body text-xs text-slate-500 mb-8">Arrastra los archivos o haz clic aquí</p>
+                            <button
+                                class="bg-surface-bright text-white px-10 py-3 rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-white/10 transition-all"
+                                type="button">Seleccionar Archivos</button>
+                        </div>
+                    </section>
+
+                    <!-- Navegación Debajo a la Izquierda -->
+                    <div class="flex items-center gap-4 mt-12 pb-20">
+                        <button type="button"
+                            class="px-10 py-5 bg-white/5 border border-white/10 rounded-2xl text-white font-headline font-bold text-xs tracking-widest uppercase hover:bg-white/10 active:scale-95 transition-all flex items-center gap-3">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span>
+                            Volver Atrás
+                        </button>
+                        <button type="button"
+                            class="flex-1 px-10 py-5 bg-[#F85149] rounded-2xl text-white font-headline font-bold text-xs tracking-widest uppercase shadow-xl shadow-[#F85149]/20 active:scale-95 transition-all flex items-center justify-center gap-3">
+                            Siguiente Paso
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sidebar (Right Column) -->
+                <div class="lg:col-span-4 space-y-8">
+                    <div class="glass-panel p-8 rounded-2xl border border-white/5 sticky top-24">
+                        <h3 class="font-headline text-xs font-bold tracking-[0.2em] text-[#F85149] uppercase mb-8">
+                            Publicación</h3>
+
+                        <div class="space-y-6 mb-12">
+                            <div class="flex justify-between items-center pb-4 border-b border-white/5">
+                                <span class="text-xs text-slate-500 font-label uppercase tracking-widest">Estado</span>
+                                <span
+                                    class="text-xs text-tertiary font-bold font-label uppercase tracking-widest flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                                    BORRADOR
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center pb-4 border-b border-white/5">
+                                <span
+                                    class="text-xs text-slate-500 font-label uppercase tracking-widest">Visibilidad</span>
+                                <span
+                                    class="text-xs text-white font-bold font-label uppercase tracking-widest">PRIVADA</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-4">
+                            <button
+                                class="w-full bg-white/5 border border-white/10 py-5 rounded-xl text-white font-headline font-bold text-xs tracking-widest uppercase hover:bg-white/10 transition-all"
+                                type="button">
+                                Guardar como Borrador
+                            </button>
+                            <button
+                                class="w-full bg-[#F85149] py-5 rounded-xl text-white font-headline font-bold text-xs tracking-widest uppercase shadow-2xl active:scale-[0.98] transition-all"
+                                type="submit">
+                                Publicar Ahora
+                            </button>
+                        </div>
+
+                        <div class="mt-12 p-6 bg-surface-container-lowest/50 rounded-2xl border-l-4 border-[#F85149]">
+                            <div class="flex items-start gap-4">
+                                <span class="material-symbols-outlined text-[#F85149] text-xl">lightbulb</span>
+                                <p class="text-[11px] text-slate-400 font-body leading-relaxed">
+                                    <strong class="text-white block mb-1 uppercase tracking-tighter">Tip
+                                        Profesional:</strong>
+                                    Los vehículos con fotos de alta calidad y fondo limpio se venden un 40% más rápido.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Mobile Nav -->
+        <nav
+            class="md:hidden fixed bottom-0 left-0 w-full bg-[#191b24]/90 backdrop-blur-2xl flex justify-around items-center px-4 pb-8 pt-4 border-t border-white/5 z-50">
+            <a class="flex flex-col items-center justify-center text-slate-500" href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-['Inter'] text-[10px] uppercase font-bold tracking-[0.05em] mt-1">Inicio</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-[#F85149]" href="#">
+                <span class="material-symbols-outlined">add_box</span>
+                <span class="font-['Inter'] text-[10px] uppercase font-bold tracking-[0.05em] mt-1">Post</span>
+            </a>
+            <a class="flex flex-col items-center justify-center text-slate-500" href="#">
+                <span class="material-symbols-outlined">person</span>
+                <span class="font-['Inter'] text-[10px] uppercase font-bold tracking-[0.05em] mt-1">Cuenta</span>
+            </a>
+        </nav>
+    </main>
+</body>
+
+</html>

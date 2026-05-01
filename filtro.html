@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZÁRATE AUTOS - Filtros Avanzados</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#93000a",
+            "secondary-fixed": "#e5e2e1",
+            "on-tertiary": "#003732",
+            "on-background": "#e1e1ef",
+            "outline-variant": "#5b403d",
+            "primary-fixed-dim": "#ffb4ac",
+            "surface": "#11131c",
+            "primary-fixed": "#ffdad6",
+            "primary-container": "#fe554d",
+            "surface-tint": "#ffb4ac",
+            "surface-container-highest": "#32343e",
+            "surface-bright": "#373943",
+            "on-primary-fixed-variant": "#93000d",
+            "surface-container-high": "#282933",
+            "surface-variant": "#32343e",
+            "surface-container-low": "#191b24",
+            "on-secondary-container": "#b7b5b4",
+            "on-primary-fixed": "#410002",
+            "tertiary-container": "#13a296",
+            "on-tertiary-container": "#00302b",
+            "tertiary": "#62d9cc",
+            "on-primary-container": "#5c0005",
+            "error": "#ffb4ac",
+            "inverse-primary": "#b72121",
+            "on-secondary-fixed-variant": "#474746",
+            "outline": "#aa8985",
+            "inverse-on-surface": "#2e303a",
+            "secondary-fixed-dim": "#c8c6c5",
+            "secondary-container": "#474746",
+            "on-secondary": "#303030",
+            "on-surface-variant": "#e3beba",
+            "on-error": "#690005",
+            "tertiary-fixed-dim": "#62d9cc",
+            "on-error-container": "#ffdad6",
+            "surface-dim": "#11131c",
+            "secondary": "#c8c6c5",
+            "on-tertiary-fixed": "#00201d",
+            "background": "#11131c",
+            "tertiary-fixed": "#81f6e8",
+            "on-tertiary-fixed-variant": "#005049",
+            "on-secondary-fixed": "#1b1c1c",
+            "primary": "#ffb4ac",
+            "on-surface": "#e1e1ef",
+            "surface-container-lowest": "#0c0e17",
+            "on-primary": "#690007",
+            "surface-container": "#1d1f29",
+            "inverse-surface": "#e1e1ef"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["Space Grotesk"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #11131c;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #282933;
+      border-radius: 10px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- Top AppBar (JSON Component) -->
+<header class="fixed top-0 w-full z-50 bg-[#11131c]/80 backdrop-blur-md shadow-xl shadow-black/20 bg-gradient-to-b from-[#191b24] to-transparent">
+<div class="flex justify-between items-center px-8 py-6 max-w-full">
+<div class="text-xl font-black text-slate-100 uppercase tracking-widest font-['Space_Grotesk']">ZÁRATE AUTOS</div>
+<div class="hidden md:flex gap-8">
+<a class="text-[#F85149] font-['Space_Grotesk'] font-bold tracking-tighter transition-colors duration-300" href="#">CATÁLOGO</a>
+<a class="text-slate-400 font-['Space_Grotesk'] font-bold tracking-tighter hover:text-[#F85149] transition-colors duration-300" href="#">SUCURSALES</a>
+<a class="text-slate-400 font-['Space_Grotesk'] font-bold tracking-tighter hover:text-[#F85149] transition-colors duration-300" href="#">FINANCIACIÓN</a>
+</div>
+<button class="text-[#F85149] font-['Space_Grotesk'] font-bold tracking-tighter active:scale-95 transition-transform duration-150 uppercase">INGRESAR</button>
+</div>
+</header>
+<!-- Background Catalog (Blurred Canvas) -->
+<main class="pt-24 px-6 pb-32 filter blur-md pointer-events-none scale-[1.02]">
+<div class="max-w-7xl mx-auto">
+<header class="mb-12">
+<h1 class="font-headline text-5xl font-bold mb-4">Catálogo Premium</h1>
+<p class="text-on-surface-variant font-body">Descubre nuestra selección exclusiva de vehículos de alto rendimiento.</p>
+</header>
+<!-- Bento Grid for Catalog items -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Item 1 -->
+<div class="md:col-span-8 bg-surface-container-high rounded-xl overflow-hidden aspect-video relative">
+<img class="w-full h-full object-cover opacity-60" data-alt="sleek modern sports car in a high-tech showroom with dramatic lighting and metallic reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_E_BruEhb3cA5_AvFtCTHOVk3X2skGUbZh9pL0syEChvyZu7UtFCbE7TW9UUqVwol12Z-eLemP9QgA3dB-wN-Cit-rLfk5uJrdA_913RgnFenHJbdEOz2MCOa1Uw141irp7eiRUhX_5WvJGkqHwiOrad_EGXY9nT61q10QqFbJO03PaldXpHcv-IEf0V8g9F574N0F2z_ejPTpe55VN0Fzey1YQ5fdWxWUexx4YxYenk2T5IGwS4QgYUGgHFbJzzAzWcNwvLO0-8"/>
+<div class="absolute bottom-0 left-0 p-8 w-full bg-gradient-to-t from-surface to-transparent">
+<h3 class="text-3xl font-headline font-bold">Porsche 911 GT3</h3>
+<p class="text-primary font-bold">U$S 315.000</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="md:col-span-4 bg-surface-container-high rounded-xl overflow-hidden aspect-square flex flex-col">
+<img class="w-full h-2/3 object-cover opacity-50" data-alt="luxury electric car interior with large digital displays and premium materials" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFdhoTg5LzJc5Vy2eK8qaspm8pLKTRifHMOwLStVIoZoNbCulYsROj2y1Xh4ET_zD2PzUKTiBLyrBFwJGAekCZMDMb3fRvtnQjDs8TTzmcA5vDqrQBxOvSJBd2OaJMaCwTioX01DbIaWM1CZOSR2s9riRVMuv87sf-U6MBWNyeaxhtFGg3ccqZGqL1G3Z5wyfdeeRtDKNp8wwSrm3QSBskjhtBgQSpYaXGuAMEZUhkiqnTU-ijgT1DvVJCatGYvMX4VE6BpOmTXaI"/>
+<div class="p-6">
+<h4 class="text-xl font-headline font-bold">BMW iX M60</h4>
+<span class="text-tertiary text-sm font-label uppercase tracking-widest">Novedad</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="md:col-span-4 bg-surface-container-high rounded-xl overflow-hidden aspect-square">
+<img class="w-full h-full object-cover opacity-40" data-alt="rugged silver 4x4 suv offroading on a mountain trail at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCooKe4Rt7tpyep6WnASIkEhUenPJCdVMpVRq3P6T0E7RPK2HOoAb5fGsh_StXZih9y63s0cPqrweA4GJ2SCTWp6AFHSt3h0ESI983jDeIfGRRzMr_fUEaNLy_O6VYmweO_5b-9NaUR4_1Y1juYX8tzh-Tawn-ThyaVovPxrayGADPuUB4RB9DNChgDPvHScEydgvubZQD-KQbw-nGNHX_Ncjcx2esoRaC7JNwRpLrSSgIUhfLmjel9S9R1_KQYM2_5DRJ8T61w_bM"/>
+</div>
+<!-- Item 4 -->
+<div class="md:col-span-8 bg-surface-container-high rounded-xl overflow-hidden aspect-[21/9]">
+<img class="w-full h-full object-cover opacity-50" data-alt="high-end luxury coupe driving on a winding coastal road with ocean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvfEEouLZade2_UeZ1tPaC6Xp81PJPmQ0XaoXpNdIXKEE57y83x7stfDdxmsK_R0SaXFnStAyvGnz4YvUwOuIw6oFX795NlGHLOEW9SNH7P4M8EbjpiP7hElG51KewGtxKw-fWUTVV4D5j5qLZbEUARWo8ss9WiEgwAIuMvUg2ozLM-qC0uWWpAyNvg0qy6wec_RCVpOKcCHX5eL5CX0kTOwAHAdr0Z09eMZachCDj3GI_VZooKI0S77V_my3YECxj7Wh-qqtCJM4"/>
+</div>
+</div>
+</div>
+</main>
+<!-- Backdrop for Bottom Sheet -->
+<div class="fixed inset-0 bg-surface/40 backdrop-blur-[2px] z-[60]"></div>
+<!-- Filter Bottom Sheet -->
+<div class="fixed bottom-0 inset-x-0 z-[70] flex justify-center items-end">
+<div class="w-full max-w-4xl bg-[#282933]/90 backdrop-blur-3xl rounded-t-[2.5rem] shadow-[0px_-24px_48px_-12px_rgba(0,0,0,0.5)] flex flex-col max-h-[751px] overflow-hidden">
+<!-- Handle -->
+<div class="flex justify-center py-4">
+<div class="w-12 h-1.5 bg-surface-variant rounded-full opacity-50"></div>
+</div>
+<!-- Header -->
+<div class="px-8 pb-4 flex justify-between items-center">
+<h2 class="font-headline text-2xl font-bold tracking-tight">Filtros Avanzados</h2>
+<button class="p-2 rounded-full bg-surface-container-highest/50 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface">close</span>
+</button>
+</div>
+<!-- Content -->
+<div class="px-8 py-2 overflow-y-auto custom-scrollbar space-y-10">
+<!-- Marca Section -->
+<section>
+<label class="block font-label text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400 mb-4">Marca del Vehículo</label>
+<div class="grid grid-cols-4 sm:grid-cols-6 gap-3">
+<button class="aspect-square flex flex-col items-center justify-center rounded-xl bg-surface-container-lowest border border-outline-variant/10 hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary mb-1">directions_car</span>
+<span class="text-[10px] font-bold">AUDI</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center rounded-xl bg-surface-container-high border-2 border-primary/40 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-2xl text-primary mb-1">star</span>
+<span class="text-[10px] font-bold text-primary">MERCEDES</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center rounded-xl bg-surface-container-lowest border border-outline-variant/10 hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary mb-1">token</span>
+<span class="text-[10px] font-bold">BMW</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center rounded-xl bg-surface-container-lowest border border-outline-variant/10 hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary mb-1">diamond</span>
+<span class="text-[10px] font-bold">PORSCHE</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center rounded-xl bg-surface-container-lowest border border-outline-variant/10 hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary mb-1">speed</span>
+<span class="text-[10px] font-bold">FERRARI</span>
+</button>
+<button class="aspect-square flex flex-col items-center justify-center rounded-xl bg-surface-container-lowest border border-outline-variant/10 hover:border-primary/50 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary mb-1">add</span>
+<span class="text-[10px] font-bold">OTROS</span>
+</button>
+</div>
+</section>
+<!-- Modelo & Tipo Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<section>
+<label class="block font-label text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400 mb-4">Modelo / Segmento</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-lowest border-b-2 border-outline-variant/30 py-3 px-4 appearance-none font-body text-on-surface focus:outline-none focus:border-primary transition-colors">
+<option>Todos los modelos</option>
+<option>Clase S - Sedán</option>
+<option>GLE - SUV Premium</option>
+<option>AMG GT - Performance</option>
+<option>EQS - Eléctrico</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-3 pointer-events-none opacity-50">expand_more</span>
+</div>
+</section>
+<section>
+<label class="block font-label text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400 mb-4">Tipo de Carrocería</label>
+<div class="flex gap-2">
+<button class="flex-1 py-3 bg-surface-container-high rounded-lg flex flex-col items-center border border-outline-variant/20 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined text-xl mb-1">directions_car</span>
+<span class="text-[10px] font-bold uppercase">Auto</span>
+</button>
+<button class="flex-1 py-3 bg-primary/10 border-2 border-primary/60 rounded-lg flex flex-col items-center transition-all">
+<span class="material-symbols-outlined text-xl mb-1 text-primary">electric_car</span>
+<span class="text-[10px] font-bold uppercase text-primary">SUV</span>
+</button>
+<button class="flex-1 py-3 bg-surface-container-high rounded-lg flex flex-col items-center border border-outline-variant/20 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined text-xl mb-1">airport_shuttle</span>
+<span class="text-[10px] font-bold uppercase">Pickup</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Estado & Precio Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<section>
+<label class="block font-label text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400 mb-4">Estado de Unidad</label>
+<div class="p-1 bg-surface-container-lowest rounded-full flex">
+<button class="flex-1 py-2 text-xs font-bold uppercase tracking-wider rounded-full bg-surface-container-high shadow-sm">Nuevo</button>
+<button class="flex-1 py-2 text-xs font-bold uppercase tracking-wider rounded-full text-slate-500 hover:text-slate-200 transition-colors">Usado</button>
+</div>
+</section>
+<section>
+<div class="flex justify-between items-center mb-4">
+<label class="block font-label text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400">Rango de Precio</label>
+<span class="text-[10px] font-headline font-bold text-primary">U$S 45k - U$S 350k</span>
+</div>
+<div class="px-2">
+<div class="relative h-1 bg-surface-container-highest rounded-full">
+<div class="absolute left-1/4 right-0 h-full bg-primary rounded-full"></div>
+<div class="absolute left-1/4 top-1/2 -translate-y-1/2 w-4 h-4 bg-primary-fixed border-4 border-surface-container-high rounded-full shadow-lg"></div>
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-primary-fixed border-4 border-surface-container-high rounded-full shadow-lg"></div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] text-slate-500 font-mono">
+<span>$20.000</span>
+<span>$500.000</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="p-8 mt-4 grid grid-cols-2 gap-4 border-t border-outline-variant/10 bg-surface-container-high/40">
+<button class="py-4 rounded-xl border border-outline-variant/40 text-on-surface font-headline font-bold tracking-tight hover:bg-surface-container-highest active:scale-95 transition-all">
+          LIMPIAR
+        </button>
+<button class="py-4 rounded-xl bg-[#F85149] text-white font-headline font-bold tracking-tight shadow-xl shadow-[#F85149]/20 hover:bg-[#ff3b32] active:scale-95 transition-all">
+          APLICAR FILTROS
+        </button>
+</div>
+</div>
+</div>
+<!-- Bottom NavBar (JSON Component) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-[#282933]/60 backdrop-blur-2xl shadow-[0px_24px_48px_-12px_rgba(17, 19, 28, 0.5)]">
+<div class="flex justify-around items-center w-full px-4 py-4 max-w-4xl mx-auto">
+<div class="flex flex-col items-center justify-center text-[#F85149] scale-110 font-['Inter'] text-[10px] font-bold uppercase tracking-[0.05em] transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span>Marca</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60 font-['Inter'] text-[10px] font-bold uppercase tracking-[0.05em] hover:opacity-100 hover:text-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span>Modelo</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60 font-['Inter'] text-[10px] font-bold uppercase tracking-[0.05em] hover:opacity-100 hover:text-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span>Tipo</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60 font-['Inter'] text-[10px] font-bold uppercase tracking-[0.05em] hover:opacity-100 hover:text-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span>Estado</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-60 font-['Inter'] text-[10px] font-bold uppercase tracking-[0.05em] hover:opacity-100 hover:text-slate-200 transition-all">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Precio</span>
+</div>
+</div>
+</nav>
+</body></html>

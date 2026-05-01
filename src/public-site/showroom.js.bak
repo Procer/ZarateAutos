@@ -1,0 +1,132 @@
+/**
+ * ZarateAutos - Showroom Microsite Logic
+ * Strada Card Style
+ */
+
+window.ui = {
+    slideContainer: (btn, dir) => {
+        const scroller = btn.closest('.slider-wrapper').querySelector('.scroller');
+        if (!scroller) return;
+        scroller.scrollBy({ left: scroller.clientWidth * dir, behavior: 'smooth' });
+    },
+    updateIndicator: (scroller) => {
+        const wrapper = scroller.closest('.slider-wrapper');
+        const indicator = wrapper.querySelector('.image-count');
+        if (indicator) {
+            const idx = Math.round(scroller.scrollLeft / scroller.clientWidth) + 1;
+            indicator.innerText = `${idx}/${scroller.querySelectorAll('img').length}`;
+        }
+    }
+};
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const profile = JSON.parse(localStorage.getItem('agency_profile') || '{}');
+    if (!profile.name) { window.location.href = '/'; return; }
+
+    if (profile.name) document.getElementById('showroom-name').innerText = profile.name;
+    if (profile.location) document.getElementById('showroom-location').innerText = profile.location;
+    if (profile.logo) document.getElementById('showroom-logo').innerHTML = `<img src="${profile.logo}" class="w-full h-full object-cover">`;
+    if (profile.showroom) document.getElementById('showroom-hero').style.background = `url(${profile.showroom}) center/cover no-repeat`;
+
+    const catalogEl = document.getElementById('showroom-catalog');
+    const formatCurrency = (val) => {
+        return '$ ' + new Intl.NumberFormat('de-DE').format(val);
+    };
+
+    try {
+        const res = await fetch('/api/public/inventory');
+        const all = await res.json();
+
+        if (catalogEl) {
+            catalogEl.innerHTML = '';
+            all.forEach(v => {
+                const card = document.createElement('div');
+                card.className = "flex flex-col mb-12";
+                let images = [];
+                try { images = JSON.parse(v.ImagesJson || '[]'); } catch (e) { }
+                if (images.length === 0) images = [{ ImageUrl: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800' }];
+
+                const arrows = images.length > 1 ? `
+                    <button onclick="ui.slideContainer(this, -1); event.stopPropagation();" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center z-40 transition-all hover:bg-white hover:text-black">
+                        <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+                    </button>
+                    <button onclick="ui.slideContainer(this, 1); event.stopPropagation();" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center z-40 transition-all hover:bg-white hover:text-black">
+                        <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                    </button>
+                ` : '';
+
+                card.innerHTML = `
+                    <div class="slider-wrapper relative aspect-video bg-black/40 rounded-[32px] overflow-hidden mb-6 group">
+                        <div class="scroller h-full w-full flex snap-x snap-mandatory overflow-x-auto no-scrollbar scroll-smooth" onscroll="ui.updateIndicator(this)">
+                            ${images.map(img => `<img src="${img.ImageUrl}" class="w-full h-full object-cover shrink-0 snap-center" />`).join('')}
+                        </div>
+                        ${arrows}
+                        <div class="absolute top-4 left-4 z-40 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-[9px] font-black text-emerald-400 uppercase tracking-widest border border-white/10">
+                            ${v.VehicleType || 'AUTO'}
+                        </div>
+                        <div class="image-count absolute bottom-4 right-6 text-[9px] font-bold text-white/30 uppercase tracking-widest">
+                            ${images.length > 1 ? '1/' + images.length : ''}
+                        </div>
+                    </div>
+
+                    <div class="px-2">
+                        <div class="flex justify-between items-start mb-1">
+                            <h3 class="text-white text-2xl font-light tracking-tight">${v.Make} ${v.Model}</h3>
+                            <div class="text-right">
+                                 <div class="text-[8px] font-black uppercase tracking-widest text-[#8a8b8e] mb-1">Precio Final</div>
+                                 <div class="text-2xl font-bold text-[#f1cbcb] leading-none">${v.Price ? formatCurrency(v.Price) : 'Consultar'}</div>
+                            </div>
+                        </div>
+                        <div class="text-[9px] font-black uppercase tracking-[0.2em] text-[#8a8b8e] mb-10">Exclusividad & Performance</div>
+
+                        <div class="grid grid-cols-2 gap-y-8 gap-x-10">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-[20px] text-[#e04343]">calendar_today</span>
+                                <div class="flex flex-col text-left">
+                                    <span class="text-[8px] font-black text-[#8a8b8e] uppercase tracking-widest leading-none mb-1">Año</span>
+                                    <span class="text-[14px] font-bold text-white/90">${v.Year}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-[20px] text-[#e04343]">speed</span>
+                                <div class="flex flex-col text-left">
+                                    <span class="text-[8px] font-black text-[#8a8b8e] uppercase tracking-widest leading-none mb-1">Kilometraje</span>
+                                    <span class="text-[14px] font-bold text-white/90">${v.Mileage ? new Intl.NumberFormat('de-DE').format(v.Mileage) + ' km' : 'NUEVO'}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-[20px] text-[#e04343]">settings_input_component</span>
+                                <div class="flex flex-col text-left">
+                                    <span class="text-[8px] font-black text-[#8a8b8e] uppercase tracking-widest leading-none mb-1">Transmisión</span>
+                                    <span class="text-[14px] font-bold text-white/90">${v.Transmission || 'Automática'}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-[20px] text-[#e04343]">local_gas_station</span>
+                                <div class="flex flex-col text-left">
+                                    <span class="text-[8px] font-black text-[#8a8b8e] uppercase tracking-widest leading-none mb-1">Combustión</span>
+                                    <span class="text-[14px] font-bold text-white/90">${v.FuelType || 'Nafta'}</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-[20px] text-[#e04343]">visibility</span>
+                                <div class="flex flex-col text-left">
+                                    <span class="text-[8px] font-black text-[#8a8b8e] uppercase tracking-widest leading-none mb-1">Visitas</span>
+                                    <span class="text-[14px] font-bold text-white/90">${v.ViewsCount}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="window.location.href='/?v=${v.Id}'" class="w-full text-left mt-12 py-5 border-t border-white/5 text-[10px] font-black uppercase tracking-[0.3em] text-white/80 hover:text-white transition-all flex justify-between items-center group/btn">
+                            <span>Ver Detalles</span>
+                            <span class="material-symbols-outlined text-[18px] text-white/30 group-hover/btn:translate-x-1 transition-all">arrow_forward</span>
+                        </button>
+                    </div>
+                `;
+                catalogEl.appendChild(card);
+            });
+        }
+    } catch (e) {
+        console.error(e);
+    }
+});

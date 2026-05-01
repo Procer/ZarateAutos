@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle del Vehículo | VELOCITY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#F85149",
+              "surface": "#0C0C0E",
+              "surface-container": "#161618",
+              "surface-container-high": "#222224",
+              "on-surface": "#F2F2F2",
+              "on-surface-variant": "#949494",
+              "outline": "rgba(255, 255, 255, 0.1)",
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "2xl": "1rem",
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(22, 22, 24, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-balance {
+            text-wrap: balance;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 selection:text-white antialiased">
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-surface/20 backdrop-blur-md border-b border-white/5">
+<div class="flex justify-between items-center px-5 py-4">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-xl" data-icon="close">close</span>
+</button>
+<span class="text-lg font-headline font-semibold tracking-tight text-white">VELOCITY</span>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pb-32">
+<!-- Hero Gallery -->
+<section class="relative h-[55vh] min-h-[420px] w-full overflow-hidden">
+<img alt="GT V8 Coupe exterior" class="w-full h-full object-cover" data-alt="High-end red sports car in a minimalist studio environment, soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNEWzckbygj4F3IrFOWn6ECzWSWv7fimrzRtiplNG4zZMcEBzLDo5JVF67obenL61MG8Hozh2GYztDOJNR65VIjj2-j5EV5a2vtw7FuWb1MmeZK-X-p5agVLgGiVLtfAKJFQjnGfIMQ-cgnmk8IsXObeTqvxQu3yQ7klPJzMbDRjZ_o7oslI7KWwZuCwS9-MEFoN-p-Pc_8xe_RBBYQNRoLqzgUOJeRl4rDypiaNxr5wtwBn-0JptjfdxiDv_Xqvelsi2Vf6AvF_I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+<div class="absolute bottom-8 left-0 w-full px-6 flex flex-col gap-2">
+<span class="inline-block self-start px-3 py-1 bg-primary/10 text-primary border border-primary/20 text-[10px] font-bold uppercase tracking-[0.2em] rounded-full">Disponible</span>
+<h1 class="text-5xl font-headline font-bold tracking-tighter text-white uppercase">GT V8 Coupe</h1>
+<div class="flex gap-1.5 mt-2">
+<div class="w-6 h-1 rounded-full bg-primary"></div>
+<div class="w-1.5 h-1 rounded-full bg-white/20"></div>
+<div class="w-1.5 h-1 rounded-full bg-white/20"></div>
+</div>
+</div>
+</section>
+<!-- Content -->
+<div class="max-w-3xl mx-auto px-6 space-y-12 mt-6">
+<!-- Key Metrics -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-panel p-5 rounded-2xl">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Kilometraje</p>
+<p class="text-xl font-headline font-medium">12,450 km</p>
+</div>
+<div class="glass-panel p-5 rounded-2xl">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Motor</p>
+<p class="text-xl font-headline font-medium">4.0L V8</p>
+</div>
+<div class="glass-panel p-5 rounded-2xl">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Potencia</p>
+<p class="text-xl font-headline font-medium">510 HP</p>
+</div>
+<div class="glass-panel p-5 rounded-2xl">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Transmisión</p>
+<p class="text-xl font-headline font-medium">Auto 8v</p>
+</div>
+</div>
+<!-- Description -->
+<section class="space-y-4">
+<h2 class="text-sm font-headline font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="w-4 h-px bg-primary/30"></span>
+                    Descripción
+                </h2>
+<div class="text-on-surface-variant leading-relaxed text-[15px] font-light text-balance">
+<p>Este ejemplar representa la cúspide de la ingeniería deportiva contemporánea. Equipado con un paquete aerodinámico activo y un interior tapizado en Alcántara artesanal, el GT V8 no solo ofrece un rendimiento visceral, sino un nivel de sofisticación inigualable. Único dueño, todos los mantenimientos realizados en agencia autorizada.</p>
+</div>
+</section>
+<!-- Technical Specs -->
+<section class="space-y-4">
+<h2 class="text-sm font-headline font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+<span class="w-4 h-px bg-primary/30"></span>
+                    Ficha Técnica
+                </h2>
+<div class="divide-y divide-white/5 border-y border-white/5">
+<div class="flex justify-between py-4">
+<span class="text-xs text-on-surface-variant uppercase tracking-wider">Año</span>
+<span class="text-sm font-medium">2023</span>
+</div>
+<div class="flex justify-between py-4">
+<span class="text-xs text-on-surface-variant uppercase tracking-wider">Color Exterior</span>
+<span class="text-sm font-medium">Rojo Obsidiana</span>
+</div>
+<div class="flex justify-between py-4">
+<span class="text-xs text-on-surface-variant uppercase tracking-wider">Tapicería</span>
+<span class="text-sm font-medium">Cuero Nappa</span>
+</div>
+<div class="flex justify-between py-4">
+<span class="text-xs text-on-surface-variant uppercase tracking-wider">Combustible</span>
+<span class="text-sm font-medium">Gasolina Premium</span>
+</div>
+<div class="flex justify-between py-4">
+<span class="text-xs text-on-surface-variant uppercase tracking-wider">Tracción</span>
+<span class="text-sm font-medium">Integral (AWD)</span>
+</div>
+</div>
+</section>
+<!-- Main Purchase Card -->
+<section class="glass-panel p-8 rounded-[2rem] space-y-8">
+<div class="text-center space-y-1">
+<span class="text-[10px] uppercase tracking-[0.3em] text-on-surface-variant">Precio de Lista</span>
+<div class="flex items-center justify-center gap-2">
+<span class="text-4xl font-headline font-bold text-white">$145,900</span>
+<span class="text-xs font-medium text-on-surface-variant">USD</span>
+</div>
+</div>
+<div class="grid gap-3">
+<button class="w-full py-4.5 bg-primary text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all py-4">
+<span class="material-symbols-outlined text-xl" data-icon="chat">chat</span>
+                        Consultar por WhatsApp
+                    </button>
+<button class="w-full py-4.5 bg-white/5 text-on-surface-variant font-bold rounded-xl flex items-center justify-center gap-2 border border-white/5 hover:bg-white/10 active:scale-[0.98] transition-all py-4">
+<span class="material-symbols-outlined text-xl" data-icon="arrow_back">arrow_back</span>
+                        VOLVER A LA LISTA
+                    </button>
+</div>
+<div class="flex items-center justify-center gap-4 pt-4 border-t border-white/5">
+<img alt="Alejandro Ruiz" class="w-10 h-10 rounded-full object-cover grayscale opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsV5ZeUsrRvPGTr_UOWEXVKO4LSLRMzf1U933NIF15z0iwsxi2gPRzk7ff5uvKOeEtsHSQAoV_YIf4hZFLLQdku0Bvgm3lP3CgK4luqI7dn08xSk6UxfM--1gTHypsRTxOpoLbaP6I33nEOEnU_r-C5yy9ldsemTSkwNkCvmUv8ILjppyIWKXI5OrdzOdk4IKo3kZMZmWZ9kLCmQ_qqOB2VfnjOiPDR9IYtqvyzKicI571vFsv66DYPYFwIav_pF8BbcF8aCBXLJo"/>
+<div class="text-left">
+<p class="text-xs font-bold">Alejandro Ruiz</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Asesor Senior</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Bar for Mobile -->
+<div class="fixed bottom-8 left-6 right-6 z-40 md:hidden">
+<div class="glass-panel p-2 rounded-2xl flex gap-2 shadow-2xl shadow-black/50">
+<button class="flex-[1.5] py-4 bg-primary text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg" data-icon="chat">chat</span>
+                WHATSAPP
+            </button>
+<button class="flex-1 py-4 bg-white/5 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 active:scale-95 transition-transform border border-white/5">
+<span class="material-symbols-outlined text-lg" data-icon="arrow_back">arrow_back</span>
+                VOLVER
+            </button>
+</div>
+</div>
+</body></html>

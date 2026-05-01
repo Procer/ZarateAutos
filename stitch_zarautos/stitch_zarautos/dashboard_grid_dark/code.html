@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #11131c;
+            color: #e1e1ef;
+        }
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(40, 41, 51, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .glass-panel {
+            background: rgba(50, 52, 62, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Custom scrollbar for a technical feel */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #11131c; }
+        ::-webkit-scrollbar-thumb { background: #32343e; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ffb4ac; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#e1e1ef",
+              "secondary-fixed": "#e5e2e1",
+              "surface-container-lowest": "#0c0e17",
+              "tertiary-fixed": "#81f6e8",
+              "error": "#ffb4ab",
+              "surface-bright": "#373943",
+              "on-surface": "#e1e1ef",
+              "on-tertiary-fixed": "#00201d",
+              "on-secondary-fixed": "#1b1c1c",
+              "primary": "#ffb4ac",
+              "surface": "#11131c",
+              "on-primary-fixed-variant": "#93000d",
+              "surface-container-high": "#282933",
+              "on-primary": "#690007",
+              "background": "#11131c",
+              "secondary-fixed-dim": "#c8c6c5",
+              "inverse-primary": "#b72121",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-highest": "#32343e",
+              "on-error-container": "#ffdad6",
+              "on-primary-container": "#5c0005",
+              "on-secondary": "#303030",
+              "tertiary-fixed-dim": "#62d9cc",
+              "primary-fixed": "#ffdad6",
+              "on-secondary-container": "#b7b5b4",
+              "surface-container": "#1d1f29",
+              "secondary": "#c8c6c5",
+              "surface-container-low": "#191b24",
+              "on-error": "#690005",
+              "secondary-container": "#474746",
+              "on-primary-fixed": "#410002",
+              "on-background": "#e1e1ef",
+              "on-tertiary": "#003732",
+              "on-surface-variant": "#e3beba",
+              "primary-container": "#fe554d",
+              "surface-dim": "#11131c",
+              "error-container": "#93000a",
+              "tertiary-container": "#13a296",
+              "on-tertiary-fixed-variant": "#005049",
+              "primary-fixed-dim": "#ffb4ac",
+              "outline-variant": "#5b403d",
+              "outline": "#aa8985",
+              "on-tertiary-container": "#00302b",
+              "surface-tint": "#ffb4ac",
+              "surface-variant": "#32343e",
+              "inverse-on-surface": "#2e303a",
+              "tertiary": "#62d9cc"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar -->
+<nav class="bg-surface/40 dark:bg-slate-900/40 backdrop-blur-xl docked full-width top-0 sticky z-50 no-border shadow-2xl shadow-black/20 flex justify-between items-center w-full px-6 h-16">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-red-500 dark:text-red-400 cursor-pointer">menu</span>
+<span class="font-space-grotesk italic font-black tracking-tighter text-red-600 dark:text-red-500 text-xl">ZÁRATE AUTOS</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-red-500 font-label font-semibold text-xs tracking-widest uppercase" href="#">Inventario</a>
+<a class="text-slate-400 font-label font-semibold text-xs tracking-widest uppercase hover:bg-white/10 transition-colors px-3 py-2 rounded" href="#">Análisis</a>
+<a class="text-slate-400 font-label font-semibold text-xs tracking-widest uppercase hover:bg-white/10 transition-colors px-3 py-2 rounded" href="#">Ventas</a>
+<a class="text-slate-400 font-label font-semibold text-xs tracking-widest uppercase hover:bg-white/10 transition-colors px-3 py-2 rounded" href="#">Perfil</a>
+</div>
+<div class="flex items-center gap-4">
+<!-- Toggle Theme Switch (ON state simulated as UI) -->
+<div class="flex items-center gap-3 bg-surface-container-highest px-3 py-1.5 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-xs text-on-surface-variant">light_mode</span>
+<div class="w-8 h-4 bg-primary-container rounded-full relative cursor-pointer">
+<div class="absolute right-0.5 top-0.5 w-3 h-3 bg-primary-fixed rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-xs text-primary">dark_mode</span>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-8">
+<!-- Header & View Selector Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="bg-tertiary-container/20 text-tertiary px-3 py-0.5 rounded-full font-label text-[10px] font-bold tracking-widest uppercase border border-tertiary/20">Flota Activa</span>
+<span class="bg-primary-container text-on-primary-container px-3 py-0.5 rounded-full font-label text-[10px] font-bold tracking-widest uppercase">badge-mp-subscription</span>
+</div>
+<h1 class="font-headline font-bold text-4xl tracking-tight text-on-surface">Inventario de Vehículos</h1>
+<p class="text-on-surface-variant font-body mt-2 max-w-lg">Gestione y supervise sus activos de alto rendimiento con telemetría en tiempo real y datos de valoración de mercado.</p>
+</div>
+<!-- View Selector Group (Grid Active) -->
+<div class="glass-panel p-1 rounded-full flex items-center border border-outline-variant/10">
+<button class="px-6 py-2 rounded-full font-label text-xs font-bold uppercase tracking-tighter transition-all glass-card text-primary shadow-lg shadow-black/40">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">grid_view</span> CUADRÍCULA</span>
+</button>
+<button class="px-6 py-2 rounded-full font-label text-xs font-bold uppercase tracking-tighter transition-all text-on-surface-variant hover:text-on-surface">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">format_list_bulleted</span> LISTA</span>
+</button>
+</div>
+</header>
+<!-- Search & Quick Filters -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="md:col-span-2 relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-b-2 border-outline-variant focus:border-primary transition-colors pl-12 pr-4 py-4 rounded-t-lg font-body text-sm focus:ring-0" placeholder="Buscar por modelo, VIN o año..." type="text"/>
+</div>
+<!-- price-input-group with simulated tooltip interaction -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">payments</span>
+<input class="w-full bg-surface-container-low border-b-2 border-outline-variant focus:border-primary transition-colors pl-12 pr-4 py-4 rounded-t-lg font-body text-sm focus:ring-0 cursor-help" placeholder="Buscar por modelo, VIN o año..." type="text" value="$120,000 - $350,000"/>
+<!-- Price History Tooltip -->
+<div class="absolute bottom-full left-0 mb-4 w-64 glass-card p-4 rounded-xl border border-outline-variant/30 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
+<h4 class="font-headline font-bold text-xs uppercase tracking-widest text-primary mb-3">Price History Analytics</h4>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-[10px]">
+<span class="text-on-surface-variant">Q1 Avg</span>
+<span class="font-mono text-on-surface">$245,000</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px]">
+<span class="text-on-surface-variant">Q2 Avg</span>
+<span class="font-mono text-on-surface">$289,000</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[85%]"></div>
+</div>
+</div>
+<p class="text-[9px] mt-3 text-tertiary italic">Market value trend: +12.4% 상승</p>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary py-4 px-6 rounded-xl font-label font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 transition-all active:scale-95 duration-150"><span class="material-symbols-outlined text-sm">tune</span> APLICAR FILTROS</button>
+</section>
+<!-- Bento Grid of Vehicles -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Featured Vehicle Card (Spans 8 columns) -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-3xl glass-card border border-outline-variant/10 h-[450px]">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" data-alt="Sleek black modern supercar in a minimalist dark studio with dramatic crimson neon highlights and reflections on polished floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoOic0piOwrtvyTMf7-cqKghYJ1dnFpjSdEup55wOYlAkwvTMvXW6C_tbMF-ZSqmYaNUD6HqSTMppq370s-YQ0wEHlpCGrEPVIQTqypMw3O2RGQMEy4HXi3jgyB7Z-AjnaOR50RFpMZuLQ-3WXp8LDZYob62j-4b1M6UDl_I8d2B-PBbk0-6xWAlkqY81MQo38RnBsmAb6VxqU4rnWq1Ggxy6OrGuG48-ukDJrPMFj5afv_8JNLYypZxHAf0WE8fLdEACisiR8YiY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+</div>
+<div class="absolute bottom-0 left-0 p-8 z-10 w-full flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-red-500 text-white text-[10px] font-black px-2 py-0.5 rounded italic">STOCK DESTACADO</span>
+<span class="text-on-surface-variant font-mono text-xs">VIN: 9823-XA-21</span>
+</div>
+<h2 class="font-headline font-black text-5xl tracking-tighter text-on-surface uppercase italic">Porsche 911 GT3</h2>
+<div class="flex gap-6 mt-4">
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">AÑO</span>
+<span class="text-xl font-headline font-bold">2024</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">ESTADO</span>
+<span class="text-xl font-headline font-bold">Nuevo</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">PRECIO</span>
+<span class="text-xl font-headline font-bold text-primary">$215,900</span>
+</div>
+</div>
+</div>
+<button class="bg-on-surface text-surface h-14 w-14 rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Secondary Vehicle Card (Spans 4 columns) -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-3xl glass-card border border-outline-variant/10">
+<div class="h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Luxury charcoal grey BMW sedan driving through a foggy mountain road at dusk with glowing tail lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt3xDl4wn3_0L_Z7I7hxlPyEko3PJLv9ReJ6gK7K-t-vZt4Mz31IFaGRiTOpJvmfTFoY09dqN1L9HniSbKwJd85IPYUwzlCo1YBL1cDJHDBoXAMuXqqsJc72wfj3enUkOzdlgr_fvMuy1Cdb-qmeey2h9YwCxeIzYUUPbaVwSDKA26pNQNdw3x6ItsbLc3AuxDf1zHVtkzG3wfzPYQbUF0NJyyO0qLXCoiWVwfYQlFzh7sbynnYcFgHTMkSch8KqT3GSlsj5ZE5ak"/>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline font-bold text-2xl tracking-tight">BMW M5 Competition</h3>
+<span class="material-symbols-outlined text-primary">bookmark</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-surface-container-low p-3 rounded-xl border border-outline-variant/10">
+<span class="block text-[9px] font-bold text-on-surface-variant uppercase mb-1">VELOCIDAD MÁX.</span>
+<span class="font-headline font-bold">305 KM/H</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-xl border border-outline-variant/10">
+<span class="block text-[9px] font-bold text-on-surface-variant uppercase mb-1">TRANSMISIÓN</span>
+<span class="font-headline font-bold">8-VEL</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-2xl font-headline font-bold text-primary">$138,500</span>
+<button class="text-xs font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">DETALLES</button>
+</div>
+</div>
+</div>
+<!-- Standard Grid Items -->
+<div class="md:col-span-4 group overflow-hidden rounded-3xl glass-card border border-outline-variant/10">
+<div class="h-48 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Close up detail of a red Ferrari dashboard with carbon fiber accents and digital gauges in low light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTpujf6Lyw7f5hkrwU7g4QWK9mK1VxrilcNzA0AWSiBbsZ1ifpo3-7S6U3A91sjJrqtILBQyNa7mtKuuA7QnYZDC3-EjdW12Q16YTv50TkOT3e4TdRLFJG_qUR3DSVn-5xHi-Mx24c0t9sAXhEWrzovMvtdO0iRc21ZBl2UwVxQ5qLnYLgiakKBMnCmp5rJo6UP3e3Eb3YxDn4i_Ecufv6-GpPuWTwkPnH9wV1XpLMM8rfbDOjOJ50KaNPC8QvB5N5UISE88JkKuE"/>
+</div>
+<div class="p-5">
+<h3 class="font-headline font-bold text-xl mb-1">Ferrari F8 Tributo</h3>
+<p class="text-on-surface-variant text-xs font-body mb-4">Maranello’s masterpiece in Rosso Corsa.</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<span class="text-lg font-headline font-bold">$342,000</span>
+<span class="bg-tertiary-container/30 text-tertiary px-2 py-1 rounded text-[10px] font-black uppercase">EN EXPOSICIÓN</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 group overflow-hidden rounded-3xl glass-card border border-outline-variant/10">
+<div class="h-48 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Front view of a white Audi RS6 Avant with dark tinted windows parked in a modern industrial concrete garage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmDLxqGieNbCVXXDJHFjtwxb6jTMPA5u8i42r80f-61wbHl_rHwAAkf6SqQDEVw-X1YQ2mqnbpC0CGr2qKidtvtHb_BDiGvkKcUFVK4orz5n1BGcdxCBQ4VSu-Rvm-VF8LRYdL2edIKSCFmFy1k9ij6NAnfyN4jWbzUwA6gzGsNES04y1JdqVH6wNjBkmpMKNf0RGO14d6oZ560BwPNwXr8n_e-5lm6kHa4Y3oye2DIj6SWbnL_HdfFFykssQRHR_nT6_-aUxqtNE"/>
+</div>
+<div class="p-5">
+<h3 class="font-headline font-bold text-xl mb-1">Audi RS6 Avant</h3>
+<p class="text-on-surface-variant text-xs font-body mb-4">Ultimate performance meets everyday utility.</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<span class="text-lg font-headline font-bold">$125,900</span>
+<span class="bg-error-container/30 text-error px-2 py-1 rounded text-[10px] font-black uppercase">RESERVADO</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 group overflow-hidden rounded-3xl glass-card border border-outline-variant/10">
+<div class="h-48 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Silver Mercedes-Benz G-Wagon parked on a desert road under a clear blue sky at high noon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG2TnwlLocpwU4pm1cJztz1nPHHqh86s3D93oTreKLQT7zTM8Ju_nTD8jERN0C0C8ZqCQkA114CA0JrdmWRUE5d_9scclYhBPqFJqBcbEq-0ZF1ZMDoJYhyB8AMAHscsChpXrgnorc2e5wzeTmYzqep8l9Zf463mZQEL-hcWXK01R4krK9oU8O345QvRXPqaWmvomNIhPXUzgNIfpEjMmt22n_hiXRF25XYCAveghk4nTfFwMZ9HBGXj29labbPAM_hlAjjKyAY3M"/>
+</div>
+<div class="p-5">
+<h3 class="font-headline font-bold text-xl mb-1">Mercedes-AMG G 63</h3>
+<p class="text-on-surface-variant text-xs font-body mb-4">Off-road icon with a V8 heartbeat.</p>
+<div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+<span class="text-lg font-headline font-bold">$179,000</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-1 rounded text-[10px] font-black uppercase">EN TRÁNSITO</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-12 flex justify-center">
+<button class="glass-panel border border-outline-variant/20 px-10 py-4 rounded-full font-label text-xs font-bold uppercase tracking-[0.2em] text-on-surface hover:border-primary transition-all">CARGAR MÁS INVENTARIO</button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<footer class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-surface-container-high/60 backdrop-blur-2xl rounded-t-3xl z-50 shadow-[0_-8px_32px_rgba(0,0,0,0.4)] bg-gradient-to-t from-black/20 to-transparent">
+<div class="flex flex-col items-center justify-center text-red-500 dark:text-red-400 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-red-500 after:rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">INVENTARIO</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">insert_chart</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">ANÁLISIS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">VENTAS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">PERFIL</span>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-low": "#191b24",
+              "surface-container-high": "#282933",
+              "inverse-primary": "#b72121",
+              "primary-container": "#fe554d",
+              "on-secondary-container": "#b7b5b4",
+              "on-surface": "#e1e1ef",
+              "tertiary-container": "#13a296",
+              "inverse-on-surface": "#2e303a",
+              "error-container": "#93000a",
+              "secondary-container": "#474746",
+              "on-tertiary": "#003732",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed-variant": "#005049",
+              "on-tertiary-fixed": "#00201d",
+              "tertiary-fixed-dim": "#62d9cc",
+              "outline": "#aa8985",
+              "primary-fixed": "#ffdad6",
+              "primary": "#ffb4ac",
+              "inverse-surface": "#e1e1ef",
+              "secondary": "#c8c6c5",
+              "primary-fixed-dim": "#ffb4ac",
+              "on-surface-variant": "#e3beba",
+              "tertiary-fixed": "#81f6e8",
+              "on-secondary-fixed": "#1b1c1c",
+              "surface-container-lowest": "#0c0e17",
+              "surface-variant": "#32343e",
+              "on-primary-fixed-variant": "#93000d",
+              "secondary-fixed": "#e5e2e1",
+              "on-secondary": "#303030",
+              "surface-container-highest": "#32343e",
+              "on-primary-container": "#5c0005",
+              "surface-bright": "#373943",
+              "on-error-container": "#ffdad6",
+              "on-error": "#690005",
+              "surface-container": "#1d1f29",
+              "surface-dim": "#11131c",
+              "on-primary": "#690007",
+              "tertiary": "#62d9cc",
+              "secondary-fixed-dim": "#c8c6c5",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-tint": "#ffb4ac",
+              "surface": "#11131c",
+              "on-primary-fixed": "#410002",
+              "on-background": "#e1e1ef",
+              "background": "#11131c",
+              "outline-variant": "#5b403d",
+              "on-tertiary-container": "#00302b"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #11131c; color: #e1e1ef; }
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(40, 41, 51, 0.6); backdrop-filter: blur(20px); }
+        .glass-pill { background: rgba(55, 57, 67, 0.4); backdrop-filter: blur(12px); border: 1px solid rgba(50, 52, 62, 0.2); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-zinc-950/40 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full bg-gradient-to-b from-black/20 to-transparent">
+<div class="flex items-center gap-4">
+<button class="text-zinc-400 active:scale-95 duration-200">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-2xl font-bold tracking-tighter text-red-500 uppercase font-space-grotesk tracking-tight">VELOCITY</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8 text-zinc-400 font-label text-xs tracking-widest uppercase">
+<a class="text-red-500 transition-colors" href="#">Catálogo</a>
+<a class="hover:text-red-400 transition-colors" href="#">Favoritos</a>
+<a class="hover:text-red-400 transition-colors" href="#">Citas</a>
+<a class="hover:text-red-400 transition-colors" href="#">Contacto</a>
+</div>
+<button class="text-red-500 active:scale-95 duration-200">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-4 md:px-8 max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-5xl md:text-7xl font-headline font-bold tracking-tighter text-on-surface leading-none mb-4">
+                    CATÁLOGO<br/><span class="text-primary">2024</span>
+</h1>
+<p class="text-on-surface-variant font-body max-w-md opacity-70">
+                    Ingeniería de precisión y diseño aerodinámico. Explora nuestra selección de alto rendimiento.
+                </p>
+</div>
+<div class="flex gap-2">
+<button class="glass-pill px-6 py-2 rounded-full text-xs font-label uppercase tracking-widest text-primary border-primary/20">
+                    Todos
+                </button>
+<button class="glass-pill px-6 py-2 rounded-full text-xs font-label uppercase tracking-widest text-on-surface/60 hover:text-on-surface transition-colors">
+                    Deportivos
+                </button>
+<button class="glass-pill px-6 py-2 rounded-full text-xs font-label uppercase tracking-widest text-on-surface/60 hover:text-on-surface transition-colors">
+                    Suv
+                </button>
+</div>
+</section>
+<!-- Product Grid -->
+<div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-4 md:gap-8">
+<!-- Car Card 1 -->
+<div class="group relative flex flex-col">
+<div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-high mb-4">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100" data-alt="Sleek black modern sports car parked in a minimalist concrete studio with dramatic overhead strip lighting and reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEt4cJVNtx8FelwBC4jneJ7VRFNyjUMT-Gg6QKUQwSWQMY8pP-11JI7Ifr73CIo50GdaHkPR3UKGD3qzsNT3P2HgmkX6nkotGGZxY2Uy-V_QFPwlY-3rnAjPOw5nCOSbyLhqaZ_JsseTnpWrx5w5iuCqdoYg5oS3xd5wi2Xr95YYnA5UhoGIit1jSjUg27nK3O9yuGX6O8hATtQNhVTIghby2z6WmXnfZp_1vpBdwE-1vHeVjqtKEpYKlk4YRUPB-XDAy21yLwPFk"/>
+<!-- Lateral Arrows -->
+<div class="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="p-2 glass-pill rounded-full text-on-surface/80 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+</button>
+<button class="p-2 glass-pill rounded-full text-on-surface/80 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+<!-- Badge -->
+<div class="absolute top-4 left-4">
+<span class="bg-tertiary/10 text-tertiary px-3 py-1 rounded-full text-[10px] font-label uppercase tracking-tighter backdrop-blur-md border border-tertiary/20">
+                            En Stock
+                        </span>
+</div>
+</div>
+<div class="flex justify-between items-start px-1">
+<div>
+<h3 class="font-headline text-xl md:text-2xl font-bold tracking-tight text-on-surface">APEX GT-1</h3>
+<p class="font-headline text-primary font-medium text-lg">$184,500</p>
+</div>
+<button class="glass-pill px-4 py-2 rounded-lg text-[10px] font-label uppercase tracking-widest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all duration-300">
+                        Info
+                    </button>
+</div>
+</div>
+<!-- Car Card 2 -->
+<div class="group relative flex flex-col">
+<div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-high mb-4">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100" data-alt="Close up profile of a red performance electric car with carbon fiber details and aerodynamic lines in a dark environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkkFHn0RtGwH5xOe1o6-fRLzW1oVwMOSb-IYvniRyxUPSP18gKrkXzvFZD9vxNpphoLI2h_fsaHnQBRsNpOneBOuFt6ayzcuRqQVYhOZ7W8GBhLmg0-aI3I6se3jOmZXKqQInF3Ye7RG9q-Y6tbp-0aObZu8iFwZ4Bww-uM22hN1JZ1UFo4NODEoKewCJpIosCkt3Z6YSbiSCWJzLNHL4J1YaAKGJj1CzFCXd4GED2esSYB0OeNIO936tXEOsD3MYxpo_LNj9XUHo"/>
+<div class="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="p-2 glass-pill rounded-full text-on-surface/80 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+</button>
+<button class="p-2 glass-pill rounded-full text-on-surface/80 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-start px-1">
+<div>
+<h3 class="font-headline text-xl md:text-2xl font-bold tracking-tight text-on-surface">NEON SPRINT</h3>
+<p class="font-headline text-primary font-medium text-lg">$122,000</p>
+</div>
+<button class="glass-pill px-4 py-2 rounded-lg text-[10px] font-label uppercase tracking-widest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all duration-300">
+                        Info
+                    </button>
+</div>
+</div>
+<!-- Car Card 3 -->
+<div class="group relative flex flex-col">
+<div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-high mb-4">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100" data-alt="Luxury silver sports coupe at dusk with glowing tail lights on a deserted highway with mountain silhouettes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-bTe3OwFZ8ddwFEsrPPUKIzTo7CPEgM_JjYEZz5o-0vmaCwuOKHNjBVAO7x6z04XJ7C_FTM1B0c_asSe9dmTPxWPQzz_Ut6sgxkCVPShrlO_Qr-ZaEfvb-uHCqUnyDXdQugfAZ5HXHHTj4aSKCx0z0ENVjr6qj4tp4DTdErAXqv-Z3irMFo0zxRbQCgB70gB9I0tHOPRtQ-8qtD6oI0awhkBDFRWgW8AlTO0BETZObCayXEmruMehlrWdq1jU1sGynB4YwoHd3S4"/>
+<div class="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="p-2 glass-pill rounded-full text-on-surface/80 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+</button>
+<button class="p-2 glass-pill rounded-full text-on-surface/80 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-start px-1">
+<div>
+<h3 class="font-headline text-xl md:text-2xl font-bold tracking-tight text-on-surface">SILVER PHANTOM</h3>
+<p class="font-headline text-primary font-medium text-lg">$210,900</p>
+</div>
+<button class="glass-pill px-4 py-2 rounded-lg text-[10px] font-label uppercase tracking-widest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all duration-300">
+                        Info
+                    </button>
+</div>
+</div>
+<!-- Car Card 4 -->
+<div class="group relative flex flex-col">
+<div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-surface-container-high mb-4">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100" data-alt="Aggressive white German performance sedan with blue brake calipers in an underground parking garage with industrial vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD691ju-Ywx0IzaEdZj1AaCoN13OlEX_8eFf_eajgD8kZId8BrTofbqL4iJ0kXy73D-OiNtSL7TXzPpVUAWkxBGvJouJJjF4Psa0jcR9JtUcSVDmIeZxt841HGYE2B5MvoaLd9yNpOs5_GPtuobQMXFhv5EQFD8TcKGGXGvaLBguBRwLgwB4PlSkhrqb4__RYEm46hTzfrqboHTgVJLxd-zyOvLQijfJMB8jmmWbM5oc5pIP3585SStEatDAJzfQXuy2CkmL2DNIAY"/>
+<div class="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<button class="p-2 glass-pill rounded-full text-on-surface/80 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_back_ios_new</span>
+</button>
+<button class="p-2 glass-pill rounded-full text-on-surface/80 hover:text-primary active:scale-90 transition-all">
+<span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<div class="flex justify-between items-start px-1">
+<div>
+<h3 class="font-headline text-xl md:text-2xl font-bold tracking-tight text-on-surface">M-CORE X</h3>
+<p class="font-headline text-primary font-medium text-lg">$95,000</p>
+</div>
+<button class="glass-pill px-4 py-2 rounded-lg text-[10px] font-label uppercase tracking-widest text-on-surface-variant hover:bg-primary hover:text-on-primary transition-all duration-300">
+                        Info
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-zinc-900/60 backdrop-blur-2xl rounded-t-3xl border-t border-white/5 shadow-[0_-8px_30px_rgb(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-red-500 scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">directions_car</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest">Catálogo</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:opacity-100 transition-opacity active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">favorite</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest">Favoritos</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:opacity-100 transition-opacity active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest">Citas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 opacity-60 hover:opacity-100 transition-opacity active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1">headset_mic</span>
+<span class="font-inter text-[10px] font-bold uppercase tracking-widest">Contacto</span>
+</a>
+</nav>
+</body></html>

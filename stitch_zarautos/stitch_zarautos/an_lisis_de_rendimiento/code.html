@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ZÁRATE AUTOS | Dashboard de Análisis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#191b24",
+                        "secondary-container": "#474746",
+                        "on-secondary-container": "#b7b5b4",
+                        "inverse-on-surface": "#2e303a",
+                        "inverse-primary": "#b72121",
+                        "tertiary-fixed": "#81f6e8",
+                        "surface-container-highest": "#32343e",
+                        "on-surface": "#e1e1ef",
+                        "on-background": "#e1e1ef",
+                        "tertiary-container": "#13a296",
+                        "on-tertiary-container": "#00302b",
+                        "surface-container": "#1d1f29",
+                        "surface-container-lowest": "#0c0e17",
+                        "on-surface-variant": "#e3beba",
+                        "on-primary-container": "#5c0005",
+                        "inverse-surface": "#e1e1ef",
+                        "surface-dim": "#11131c",
+                        "surface": "#11131c",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-secondary": "#303030",
+                        "on-primary": "#690007",
+                        "on-primary-fixed": "#410002",
+                        "surface-variant": "#32343e",
+                        "outline": "#aa8985",
+                        "tertiary-fixed-dim": "#62d9cc",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "on-tertiary": "#003732",
+                        "on-primary-fixed-variant": "#93000d",
+                        "primary": "#ffb4ac",
+                        "error": "#ffb4ab",
+                        "primary-container": "#fe554d",
+                        "tertiary": "#62d9cc",
+                        "secondary": "#c8c6c5",
+                        "primary-fixed": "#ffdad6",
+                        "outline-variant": "#5b403d",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "surface-tint": "#ffb4ac",
+                        "on-error-container": "#ffdad6",
+                        "background": "#11131c",
+                        "surface-container-high": "#282933",
+                        "surface-bright": "#373943",
+                        "on-secondary-fixed": "#1b1c1c"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(40, 41, 51, 0.4);
+            backdrop-filter: blur(20px);
+        }
+        .etched-inset {
+            background-color: #0c0e17;
+            box-shadow: inset 0px 2px 4px rgba(0,0,0,0.5);
+        }
+        .performance-gradient {
+            background: linear-gradient(135deg, #ffb4ac 0%, #fe554d 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="bg-[#11131c] dark:bg-[#11131c] flex justify-between items-center px-6 h-16 w-full max-w-none fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-gray-400 cursor-pointer">menu</span>
+<h1 class="text-[#F85149] font-black tracking-tighter text-xl italic font-['Space_Grotesk'] uppercase">ZÁRATE AUTOS</h1>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-gray-400 font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold hover:text-white transition-colors duration-300" href="#">Inventory</a>
+<a class="text-[#F85149] font-bold font-['Space_Grotesk'] uppercase tracking-widest text-sm hover:text-white transition-colors duration-300" href="#">Analytics</a>
+<a class="text-gray-400 font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold hover:text-white transition-colors duration-300" href="#">Sales</a>
+<a class="text-gray-400 font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold hover:text-white transition-colors duration-300" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a professional automotive executive in a sleek dark studio setting with red rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXNgZ0YHGNn4yWzUQsdQH9dbWbSSumZ5hffu8kuifdYMFoC9tgqD8QdAhtRaiolcH6dLdkpEuoiEY4TZ9GBfSn2bBSLJCdi09vqsrnGtzPQ9XnY4zRbP_MR4kPcu0MECbLntvEm7MJSI78ma3BNUdzO53cIusBLDRg-XWD3q5_c_u42naBEtDQvg_PklPN-DEGj1M--MnJujeA0faTe71i2gPQpjVNRGu0FnfT6vFnoy3-k5GHkDnI6n4IhHqRoCoOEzMh2Q_3xTw"/>
+</div>
+</div>
+</header>
+<div class="bg-gradient-to-b from-[#191b24] to-transparent h-px w-full fixed top-16 z-50"></div>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto space-y-10">
+<!-- Header & Top Level KPIs -->
+<section class="flex flex-col md:flex-row justify-between items-end gap-6">
+<div class="space-y-1">
+<p class="text-primary font-label text-xs tracking-[0.2em] uppercase font-bold">Telemetría de Negocio</p>
+<h2 class="text-5xl font-headline font-black italic uppercase tracking-tighter">Análisis de Rendimiento</h2>
+</div>
+<div class="flex gap-4">
+<div class="etched-inset px-4 py-2 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-sm">calendar_today</span>
+<span class="text-xs font-label font-semibold text-on-surface-variant">ÚLTIMOS 30 DÍAS</span>
+<span class="material-symbols-outlined text-gray-500 text-xs">expand_more</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-md font-label font-bold text-xs uppercase tracking-widest active:scale-95 transition-transform">Exportar Reporte</button>
+</div>
+</section>
+<!-- Bento Grid Analysis -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main Sales Chart -->
+<div class="md:col-span-8 glass-card rounded-xl p-8 border border-outline-variant/10">
+<div class="flex justify-between items-start mb-12">
+<div>
+<h3 class="text-xl font-headline font-bold text-white uppercase tracking-tight">Ventas Mensuales</h3>
+<p class="text-sm text-on-surface-variant">Proyección técnica vs Realidad de mercado</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="text-[10px] font-label font-bold text-gray-400">VENTAS 2024</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+<span class="text-[10px] font-label font-bold text-gray-400">PROMEDIO 2023</span>
+</div>
+</div>
+</div>
+<!-- Simulated Chart -->
+<div class="relative h-64 w-full flex items-end justify-between gap-4 px-2">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-5">
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+<div class="border-t border-white w-full"></div>
+</div>
+<!-- Bars -->
+<div class="flex-1 flex flex-col justify-end group">
+<div class="bg-secondary-container/20 w-full h-[40%] rounded-t-sm mb-1"></div>
+<div class="bg-primary-container/80 w-full h-[60%] rounded-t-sm transition-all group-hover:bg-primary-container"></div>
+<span class="text-[9px] font-label text-gray-500 mt-2 text-center">ENE</span>
+</div>
+<div class="flex-1 flex flex-col justify-end group">
+<div class="bg-secondary-container/20 w-full h-[45%] rounded-t-sm mb-1"></div>
+<div class="bg-primary-container/80 w-full h-[75%] rounded-t-sm transition-all group-hover:bg-primary-container"></div>
+<span class="text-[9px] font-label text-gray-500 mt-2 text-center">FEB</span>
+</div>
+<div class="flex-1 flex flex-col justify-end group">
+<div class="bg-secondary-container/20 w-full h-[50%] rounded-t-sm mb-1"></div>
+<div class="bg-primary-container/80 w-full h-[55%] rounded-t-sm transition-all group-hover:bg-primary-container"></div>
+<span class="text-[9px] font-label text-gray-500 mt-2 text-center">MAR</span>
+</div>
+<div class="flex-1 flex flex-col justify-end group">
+<div class="bg-secondary-container/20 w-full h-[40%] rounded-t-sm mb-1"></div>
+<div class="performance-gradient w-full h-[90%] rounded-t-sm shadow-[0_0_15px_rgba(254,85,77,0.3)] transition-all"></div>
+<span class="text-[9px] font-label text-white mt-2 text-center font-bold">ABR</span>
+</div>
+<div class="flex-1 flex flex-col justify-end group opacity-40">
+<div class="bg-secondary-container/20 w-full h-[40%] rounded-t-sm mb-1"></div>
+<div class="bg-primary-container/40 w-full h-[30%] rounded-t-sm"></div>
+<span class="text-[9px] font-label text-gray-500 mt-2 text-center">MAY</span>
+</div>
+<div class="flex-1 flex flex-col justify-end group opacity-40">
+<div class="bg-secondary-container/20 w-full h-[40%] rounded-t-sm mb-1"></div>
+<div class="bg-primary-container/40 w-full h-[25%] rounded-t-sm"></div>
+<span class="text-[9px] font-label text-gray-500 mt-2 text-center">JUN</span>
+</div>
+</div>
+</div>
+<!-- Conversion KPI Card -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="glass-card rounded-xl p-6 border border-outline-variant/10 flex-1 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-xs font-label font-bold text-tertiary uppercase tracking-widest mb-4">Conversión de Leads</h3>
+<div class="flex items-baseline gap-2">
+<span class="text-6xl font-headline font-black text-white italic">24.8%</span>
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">arrow_drop_up</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-2 max-w-[180px] leading-relaxed">Incremento del 4.2% respecto al trimestre anterior.</p>
+</div>
+<!-- Decorative Background Element -->
+<div class="absolute -right-8 -bottom-8 opacity-10">
+<span class="material-symbols-outlined text-[160px] text-tertiary" style="font-variation-settings: 'wght' 100;">ads_click</span>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-xl p-6 border border-outline-variant/10 flex-1">
+<h3 class="text-xs font-label font-bold text-primary uppercase tracking-widest mb-6">Eficiencia de Cierre</h3>
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-bold text-gray-400">
+<span>EQUIPO VENTAS A</span>
+<span>82%</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[82%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-bold text-gray-400">
+<span>EQUIPO VENTAS B</span>
+<span>64%</span>
+</div>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-on-surface-variant w-[64%] opacity-50"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inventory Telemetry -->
+<div class="md:col-span-4 glass-card rounded-xl p-8 border border-outline-variant/10">
+<h3 class="text-lg font-headline font-bold text-white uppercase tracking-tight mb-8">Telemetría de Stock</h3>
+<div class="flex flex-col items-center justify-center py-6">
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-lowest" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary-container" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="138" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-headline font-black text-white italic leading-none">18</span>
+<span class="text-[10px] font-label font-bold text-primary tracking-widest uppercase">DÍAS PROMEDIO</span>
+</div>
+</div>
+</div>
+<div class="mt-8 space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<span class="text-xs font-medium text-gray-400">Rotación más rápida</span>
+<span class="text-xs font-bold text-white">SUVs Deportivas</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/10">
+<span class="text-xs font-medium text-gray-400">Cuello de botella</span>
+<span class="text-xs font-bold text-error">Sedanes Gama Media</span>
+</div>
+</div>
+</div>
+<!-- Brand Performance Grid -->
+<div class="md:col-span-8 glass-card rounded-xl overflow-hidden border border-outline-variant/10">
+<div class="p-8 border-b border-outline-variant/10 flex justify-between items-center">
+<h3 class="text-lg font-headline font-bold text-white uppercase tracking-tight">Rendimiento por Marca</h3>
+<span class="text-[10px] font-label font-bold text-gray-500 uppercase">VOLUMEN VS MARGEN</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 divide-x divide-outline-variant/10">
+<div class="p-8 space-y-6 hover:bg-white/5 transition-colors">
+<div class="w-12 h-12 rounded bg-surface-container-lowest flex items-center justify-center">
+<img alt="Logo BMW" class="w-8 h-8 opacity-80" data-alt="minimalist chrome car emblem logo for BMW on dark matte background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx2PPiyx03tUVhRmOqf_nNf-3rYrUsEKyoIJlmTdota_iPxsCspiRlWXZEtOcxvKtjhxxJ_6EgIk02jXsTF6RlnIIXHfyq6gdlDfXvuh1JY0jmshX6m1y6k7XHxcyQ6UDXXYmPGg5cEAOGVM6zUsMrg9LFlNDVGK0gRo-JelY6Rrbc4ij5jhiryjhbGgSPaPxzQioSQpKOVb3oZsYZFf5IrzMqYY6pCv1FhuS4ZVXvuzTulRNAmir4TpI4fxKxkNe--Ev6hw-rgVs"/>
+</div>
+<div>
+<p class="text-[10px] font-label font-bold text-primary tracking-widest uppercase">LIDER DE MARGEN</p>
+<h4 class="text-2xl font-headline font-bold text-white mt-1">BMW M Series</h4>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<div class="flex flex-col">
+<span class="text-gray-500 font-medium">Unidades</span>
+<span class="font-bold">12</span>
+</div>
+<div class="flex flex-col">
+<span class="text-gray-500 font-medium">ROI</span>
+<span class="font-bold text-tertiary">+14.2%</span>
+</div>
+</div>
+</div>
+<div class="p-8 space-y-6 hover:bg-white/5 transition-colors">
+<div class="w-12 h-12 rounded bg-surface-container-lowest flex items-center justify-center">
+<img alt="Logo Audi" class="w-8 h-8 opacity-80" data-alt="minimalist chrome car emblem logo for Audi four rings on dark matte background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtZtVECRG3nOBYAUj5hJKuO6racy4C4QdFJGeyqYHNy4sBz5akN09gsh-CdRJ3L44Z1cAOJyhfojbrcRypxUqtIeXF6gSXrYrScdANGbw-qvOIw5gIEooYAy8gJQiN5YxHKlypBrOANPsRcFbrk-ls5yGkW3ABb1pgwHrwPCQKQvrFs3R7fbfDAJJpb9Gv5aa8xQsFoW9_IZy8LM83-i2sux0DHTGcHqnstQ9mh3_IrSpVmkzrBBLdNYTnSRdDOWLJMkmH-glP59I"/>
+</div>
+<div>
+<p class="text-[10px] font-label font-bold text-gray-500 tracking-widest uppercase">VOLUMEN ESTABLE</p>
+<h4 class="text-2xl font-headline font-bold text-white mt-1">Audi RS</h4>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<div class="flex flex-col">
+<span class="text-gray-500 font-medium">Unidades</span>
+<span class="font-bold">08</span>
+</div>
+<div class="flex flex-col">
+<span class="text-gray-500 font-medium">ROI</span>
+<span class="font-bold text-tertiary">+11.5%</span>
+</div>
+</div>
+</div>
+<div class="p-8 space-y-6 hover:bg-white/5 transition-colors">
+<div class="w-12 h-12 rounded bg-surface-container-lowest flex items-center justify-center">
+<img alt="Logo Porsche" class="w-8 h-8 opacity-80" data-alt="minimalist chrome car emblem logo for Porsche on dark matte background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl-tgBLWbWBrGLRy1bDpOjvoEVNO7pnM9Ayjr8xxFNyv4gtE21ctv5OMfQ6KAHYY27f3ZZogreCv2CnXQJjdF1W2IzSGCUUSiwPH0OG81A3fRcwRnOcZCXOsVoGNN2-C-oFaIr6X_qL8QfY50noQuVazL-O0fnENGnP8rdEb54YpJYtVYzeTMPljpjWlXnmHnTvQOqtbCfUZVIFxEriPhbLWXX_kxWVfFAJ95s4x11sWCf8dIeqLztrL7ViLaO0yFD-Um6WimnfCk"/>
+</div>
+<div>
+<p class="text-[10px] font-label font-bold text-tertiary tracking-widest uppercase">MÁXIMO POTENCIAL</p>
+<h4 class="text-2xl font-headline font-bold text-white mt-1">Porsche 911</h4>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<div class="flex flex-col">
+<span class="text-gray-500 font-medium">Unidades</span>
+<span class="font-bold">05</span>
+</div>
+<div class="flex flex-col">
+<span class="text-gray-500 font-medium">ROI</span>
+<span class="font-bold text-tertiary">+19.8%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#11131c]/80 backdrop-blur-xl dark:bg-[#11131c]/80 border-t border-[#5b403d]/15 shadow-[0px_-8px_24px_rgba(0,0,0,0.5)] z-50 rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-xl">directions_car</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#F85149] bg-[#282933]/60 rounded-full px-4 py-1 border border-[#F85149]/20 translate-y-[-2px] transition-all">
+<span class="material-symbols-outlined text-xl">insights</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Analytics</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-xl">leaderboard</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Sales</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-xl">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

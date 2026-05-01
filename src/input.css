@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    .py-20 {
+        padding-top: 0rem;
+        padding-bottom: 5rem;
+    }
+
+    .rounded-\[32px\] {
+        border-radius: 6px;
+    }
+
+    .rounded-full {
+        border-radius: 5px;
+    }
+
+    .gap-12 {
+        gap: 1rem;
+    }
+
+    .pb-6 {
+        padding-bottom: 0.5rem;
+    }
+
+    .rounded-\[40px\] {
+        border-radius: 8px;
+    }
+
+    .rounded-2xl {
+        border-radius: 8px;
+    }
+
+    .bg-\[\#0a0a0c\]\/90 {
+        background-color: rgba(0, 0, 0, .4);
+    }
+
+    .text-white {
+        --tw-text-opacity: 1;
+        color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+        font-size: 15px;
+    }
+
+    h3.text-white.text-\[20px\].font-black.tracking-tight.leading-none.uppercase.mb-3.text-balance {
+        font-size: 20px;
+    }
+
+    .border-\[\#f1cbcb\]\/60 {
+        border-color: rgb(45 212 191 / var(--tw-text-opacity, 1));
+    }
+
+    .text-\[\#f1cbcb\] {
+        color: rgb(45 212 191 / var(--tw-text-opacity, 1));
+        font-size: 15px;
+    }
+
+    .text-\[25px\].font-extrabold.text-\[\#f1cbcb\].tracking-tighter.leading-tight {
+        font-size: 26px;
+    }
+}

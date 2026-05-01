@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zárate Autos - Ventas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-low": "#191b24",
+              "secondary-container": "#474746",
+              "on-secondary-container": "#b7b5b4",
+              "inverse-on-surface": "#2e303a",
+              "inverse-primary": "#b72121",
+              "tertiary-fixed": "#81f6e8",
+              "surface-container-highest": "#32343e",
+              "on-surface": "#e1e1ef",
+              "on-background": "#e1e1ef",
+              "tertiary-container": "#13a296",
+              "on-tertiary-container": "#00302b",
+              "surface-container": "#1d1f29",
+              "surface-container-lowest": "#0c0e17",
+              "on-surface-variant": "#e3beba",
+              "on-primary-container": "#5c0005",
+              "inverse-surface": "#e1e1ef",
+              "surface-dim": "#11131c",
+              "surface": "#11131c",
+              "secondary-fixed-dim": "#c8c6c5",
+              "secondary-fixed": "#e5e2e1",
+              "on-tertiary-fixed": "#00201d",
+              "on-secondary": "#303030",
+              "on-primary": "#690007",
+              "on-primary-fixed": "#410002",
+              "surface-variant": "#32343e",
+              "outline": "#aa8985",
+              "tertiary-fixed-dim": "#62d9cc",
+              "on-tertiary-fixed-variant": "#005049",
+              "on-tertiary": "#003732",
+              "on-primary-fixed-variant": "#93000d",
+              "primary": "#ffb4ac",
+              "error": "#ffb4ab",
+              "primary-container": "#fe554d",
+              "tertiary": "#62d9cc",
+              "secondary": "#c8c6c5",
+              "primary-fixed": "#ffdad6",
+              "outline-variant": "#5b403d",
+              "error-container": "#93000a",
+              "on-secondary-fixed-variant": "#474746",
+              "on-error": "#690005",
+              "primary-fixed-dim": "#ffb4ac",
+              "surface-tint": "#ffb4ac",
+              "on-error-container": "#ffdad6",
+              "background": "#11131c",
+              "surface-container-high": "#282933",
+              "surface-bright": "#373943",
+              "on-secondary-fixed": "#1b1c1c"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(40, 41, 51, 0.4);
+        backdrop-filter: blur(20px);
+      }
+      .shimmer {
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+        background-size: 200% 100%;
+      }
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #5b403d; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen pb-24 md:pb-0 md:pl-0">
+<!-- TopAppBar -->
+<header class="bg-[#11131c] dark:bg-[#11131c] docked full-width top-0 z-50 fixed w-full">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-none">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface cursor-pointer">menu</span>
+<h1 class="text-[#F85149] font-black tracking-tighter text-xl italic font-['Space_Grotesk'] uppercase">ZÁRATE AUTOS</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] uppercase tracking-widest text-sm font-bold">
+<a class="text-gray-400 hover:text-white transition-colors duration-300" href="#">Inventory</a>
+<a class="text-gray-400 hover:text-white transition-colors duration-300" href="#">Analytics</a>
+<a class="text-[#F85149] font-bold" href="#">Sales</a>
+<a class="text-gray-400 hover:text-white transition-colors duration-300" href="#">Profile</a>
+</nav>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a high-end car dealership sales manager with a confident expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqjFQG72NxaCH7KJKTXadKUlGaESMiJ_5WBaO9v9hEiSG_Rp_SU5OpQxKdgVRyGz1tbFhLMwbZd6ty7-c1mm28AfKdtISDb_BTAGGVCyl0ZzSCdCRiwGDWpgg2aTSceoMcI3zVc79iuInZBPj_ysCgPQby48sS5E4iRthHkDlg9IvhDns3-vehm76idt3b-M7Bs5ebCotwE08GH5Xh0K71Gtsx-X10ffnskIJJSNBh5dRIpy9b9X1SZ3jdJdmZxHdFXiuA1FMy8iQ"/>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-b from-[#191b24] to-transparent h-px w-full"></div>
+</header>
+<main class="pt-24 px-4 md:px-12 max-w-7xl mx-auto">
+<!-- Dashboard Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+<div>
+<span class="font-label text-primary uppercase tracking-[0.2em] text-xs font-bold mb-2 block">Performance Operativa</span>
+<h2 class="font-headline text-5xl md:text-7xl font-black italic tracking-tighter">VENTAS</h2>
+</div>
+<button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-md font-headline font-bold uppercase tracking-widest flex items-center gap-3 active:scale-95 transition-all shadow-[0_0_20px_rgba(254,85,77,0.3)]">
+<span class="material-symbols-outlined">add_circle</span>
+                Nuevo Registro
+            </button>
+</div>
+<!-- Sales Funnel (The Velocity Meter) -->
+<section class="mb-16">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-1">
+<!-- Prospección -->
+<div class="glass-card p-8 rounded-l-xl border-l border-t border-b border-outline-variant/15 relative overflow-hidden group">
+<div class="relative z-10">
+<span class="font-label text-on-surface-variant text-[10px] tracking-widest uppercase mb-1 block opacity-60">Fase 01</span>
+<h3 class="font-headline text-2xl font-bold mb-6">PROSPECCIÓN</h3>
+<div class="flex items-end gap-2">
+<span class="font-headline text-5xl font-black text-primary">24</span>
+<span class="font-label text-on-surface-variant text-sm mb-2">leads activos</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">person_search</span>
+</div>
+</div>
+<!-- Prueba de Manejo -->
+<div class="bg-surface-container-high p-8 border-t border-b border-outline-variant/15 relative overflow-hidden group">
+<div class="relative z-10">
+<span class="font-label text-on-surface-variant text-[10px] tracking-widest uppercase mb-1 block opacity-60">Fase 02</span>
+<h3 class="font-headline text-2xl font-bold mb-6">TEST DRIVE</h3>
+<div class="flex items-end gap-2">
+<span class="font-headline text-5xl font-black text-tertiary">08</span>
+<span class="font-label text-on-surface-variant text-sm mb-2">programados</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">speed</span>
+</div>
+</div>
+<!-- Cierre -->
+<div class="glass-card p-8 rounded-r-xl border-r border-t border-b border-outline-variant/15 relative overflow-hidden group">
+<div class="relative z-10">
+<span class="font-label text-on-surface-variant text-[10px] tracking-widest uppercase mb-1 block opacity-60">Fase 03</span>
+<h3 class="font-headline text-2xl font-bold mb-6">CIERRE</h3>
+<div class="flex items-end gap-2">
+<span class="font-headline text-5xl font-black text-primary-fixed">12</span>
+<span class="font-label text-on-surface-variant text-sm mb-2">en negociación</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">contract</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Leads & Transactions -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24">
+<!-- Active Leads List (Left Column) -->
+<div class="lg:col-span-7">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline text-xl font-bold tracking-tight flex items-center gap-2">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+                        LEADS PRIORITARIOS
+                    </h3>
+<span class="font-label text-[10px] bg-surface-container-highest px-3 py-1 rounded-full text-on-surface-variant">ORDEN: RECIENTE</span>
+</div>
+<div class="space-y-4">
+<!-- Lead Card 1 -->
+<div class="group flex items-center gap-6 p-5 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 cursor-pointer">
+<div class="w-14 h-14 rounded-full overflow-hidden shrink-0 border-2 border-primary/20">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a young professional man with a friendly smile, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQV6OZ1PC7wCgabuub9M_8bNqbzDOoLye1yXsRqTtfK6DzbaDSjjSDQ2FyspAdh91blr09siE7Xa8n7ZGp_gQPVh_AwnK1X55j6a1d8no8AZg0Fno9JhI1aSqZ78WHXjQFL_ojJRgNsSGgHjtDl09ahIaBrn0OWjacSjq08FwPdEN8YeMCHAIDLpJ4TFJLI6Z9MJYiJni7-vVMswSZr5dKfCgHZq_d_OGrwP1Ik7IUonFfT9sAaoqfb6yyNj_JU-xHsaz5gXpyeok"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline font-bold text-lg leading-none mb-1">Alejandro Ruiz</h4>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-wider">Interés: BMW M4 COMPETITION</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-label text-tertiary-fixed-dim bg-on-tertiary-fixed-variant/20 px-2 py-1 rounded">TEST DRIVE</span>
+<p class="text-[10px] text-on-surface-variant mt-1 opacity-50">Hace 14m</p>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<!-- Lead Card 2 -->
+<div class="group flex items-center gap-6 p-5 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 cursor-pointer">
+<div class="w-14 h-14 rounded-full overflow-hidden shrink-0 border-2 border-primary/10">
+<img class="w-full h-full object-cover" data-alt="headshot of a elegant woman with sophisticated style against a clean dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCqyvzhJh0h2sTOR_SXceJBBbYoum9R2uY42qEZIakx8Y1xKQahTRwm37eNo8q7FlM6UAH7bQrxuMopWRRpGKJCuGJ3fR29Jas8NC5-geCOHwTR0c1urgLTxFODf661HSjkfjBbKVWXYnfkTn97aW6U7YU90E7yLM3rQI0PWGlFOtdAmBcTnLnWYQB7SlT911MkhR6gIlKcWzuqr1IOrG1nyP_0Pw1f62X5PWNMMa_o2m4PiNB2Ji6d8_6W110X_OCaV0Ig32-eY8"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline font-bold text-lg leading-none mb-1">Mariana Vaca</h4>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-wider">Interés: PORSCHE 911 GT3</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-label text-primary bg-on-primary-fixed-variant/20 px-2 py-1 rounded">CALIENTE</span>
+<p class="text-[10px] text-on-surface-variant mt-1 opacity-50">Hace 2h</p>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+<!-- Lead Card 3 -->
+<div class="group flex items-center gap-6 p-5 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 cursor-pointer">
+<div class="w-14 h-14 rounded-full overflow-hidden shrink-0 border-2 border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="portrait of a focused businessman in his late 40s wearing a high-end suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx4vjeGTaeEOrmGmOJWfnWB7hJxGdQznTVemyXiy4x2j_TqcqulURsYvRPz0oyGYpk9eJ0_SX0RtX0wfOu7tx_hzlvlmVTSo7P5ieIWFlx5qdS59yNfN1LwDV7QRMBtySDJeSpHNHer46G7H7HUYrpb9HahHwg1LI5bt-U92rbDSc5LT_GivXGqAQFQ8gVxq5Um5LAj1o5ET4MPtscf2-teBOAwipfx_j9cXvLkliECtHuQTAXNAc2iBd6YCaknVlpcUMvfKBeNtY"/>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline font-bold text-lg leading-none mb-1">Roberto Gómez</h4>
+<p class="font-label text-xs text-on-surface-variant uppercase tracking-wider">Interés: AUDI RS6 AVANT</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-label text-on-surface-variant bg-surface-container-highest px-2 py-1 rounded">NUEVO</span>
+<p class="text-[10px] text-on-surface-variant mt-1 opacity-50">Hace 5h</p>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Recent Transactions (Right Column) -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container p-8 rounded-2xl border border-outline-variant/10 h-full">
+<h3 class="font-headline text-xl font-bold tracking-tight mb-8">CIERRES RECIENTES</h3>
+<div class="space-y-8">
+<!-- Transaction Item -->
+<div class="flex justify-between items-start pb-6 border-b border-outline-variant/10">
+<div>
+<p class="font-headline font-bold text-lg">$142,500.00</p>
+<p class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest mt-1">FERRARI ROMA — VENTA</p>
+</div>
+<div class="text-right">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<p class="text-[10px] text-on-surface-variant mt-1">12 MAY</p>
+</div>
+</div>
+<div class="flex justify-between items-start pb-6 border-b border-outline-variant/10">
+<div>
+<p class="font-headline font-bold text-lg">$89,200.00</p>
+<p class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest mt-1">MERCEDES AMG GLE — LEASE</p>
+</div>
+<div class="text-right">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<p class="text-[10px] text-on-surface-variant mt-1">11 MAY</p>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-headline font-bold text-lg">$210,000.00</p>
+<p class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest mt-1">LAMBORGHINI URUS — VENTA</p>
+</div>
+<div class="text-right">
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+<p class="text-[10px] text-on-surface-variant mt-1">09 MAY</p>
+</div>
+</div>
+</div>
+<div class="mt-12 bg-surface-container-highest/30 p-4 rounded-xl text-center border border-dashed border-outline-variant/20">
+<p class="font-label text-xs text-on-surface-variant mb-3 uppercase tracking-tighter">Objetivo Mensual: 82% Completado</p>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[82%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-[#11131c]/80 backdrop-blur-xl dark:bg-[#11131c]/80 fixed bottom-0 w-full z-50 rounded-t-xl border-t border-[#5b403d]/15 shadow-[0px_-8px_24px_rgba(0,0,0,0.5)] md:hidden">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3">
+<div class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Analytics</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#F85149] bg-[#282933]/60 rounded-full px-4 py-1 border border-[#F85149]/20 translate-y-[-2px] transition-all">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Sales</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Profile</span>
+</div>
+<div class="flex flex-col items-center justify-center text-gray-500 opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">public</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-wider font-semibold mt-1">Site</span>
+</div>
+</div>
+</nav>
+<!-- NavigationDrawer (Desktop Only Hidden by default, can be toggled) -->
+<aside class="hidden fixed left-0 top-0 h-full w-80 bg-[#191b24] shadow-2xl z-40 md:flex flex-col py-8 -translate-x-full transition-transform">
+<div class="px-8 mb-12 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary-container">
+<img class="w-full h-full object-cover" data-alt="professional executive headshot of a luxury automotive brand manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiWeTk-mOy8MweZIPzJLaZyBXws3R0_nPCnrgoaEBCZL7Szz6ldFNqlG48nLZ475lJcWDrbYzknFxJ3bgEfGvqK0Ila9vjpUDXWKJ4sCb0gvH1V2e2uuXVX8ds2yBgM-cAG4X6Igqu0q-PW1x03yAQERSGu0fIaIAtqg2ettnEytvl6hO_UC9seCo5NNzetJ7vM1GFyZ9CXw99njyjfdTFHccne5cTo7cdyP1CgWjdnM5F26tykWTnnGmDnY9i-1zzJThlugQZwVw"/>
+</div>
+<div>
+<h4 class="font-headline font-black italic text-[#F85149]">Zárate Admin</h4>
+<p class="text-[10px] text-gray-400 uppercase tracking-widest">High-Performance Control</p>
+</div>
+</div>
+<nav class="flex-grow space-y-2">
+<a class="flex items-center gap-4 px-8 py-4 text-gray-400 hover:bg-[#282933] transition-all" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span class="font-headline text-lg">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-gray-400 hover:bg-[#282933] transition-all" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-headline text-lg">Analytics</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 bg-[#F85149] text-white rounded-lg mx-2 scale-98" href="#">
+<span class="material-symbols-outlined">monetization_on</span>
+<span class="font-headline text-lg">Sales</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-gray-400 hover:bg-[#282933] transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-headline text-lg">User Settings</span>
+</a>
+<a class="flex items-center gap-4 px-8 py-4 text-gray-400 hover:bg-[#282933] transition-all" href="#">
+<span class="material-symbols-outlined">language</span>
+<span class="font-headline text-lg">Agency Site</span>
+</a>
+</nav>
+<div class="px-8 pt-8 border-t border-[#5b403d]/10">
+<p class="text-[10px] text-gray-500 font-label">v2.4.0 • SYSTEM ACTIVE</p>
+</div>
+</aside>
+</body></html>

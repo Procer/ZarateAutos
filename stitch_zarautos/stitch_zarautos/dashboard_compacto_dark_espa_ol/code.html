@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#e1e1ef",
+              "secondary-fixed": "#e5e2e1",
+              "surface-container-lowest": "#0c0e17",
+              "tertiary-fixed": "#81f6e8",
+              "error": "#ffb4ac",
+              "surface-bright": "#373943",
+              "on-surface": "#e1e1ef",
+              "on-tertiary-fixed": "#00201d",
+              "on-secondary-fixed": "#1b1c1c",
+              "primary": "#ffb4ac",
+              "surface": "#11131c",
+              "on-primary-fixed-variant": "#93000d",
+              "surface-container-high": "#282933",
+              "on-primary": "#690007",
+              "background": "#11131c",
+              "secondary-fixed-dim": "#c8c6c5",
+              "inverse-primary": "#b72121",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-highest": "#32343e",
+              "on-error-container": "#ffdad6",
+              "on-primary-container": "#5c0005",
+              "on-secondary": "#303030",
+              "tertiary-fixed-dim": "#62d9cc",
+              "primary-fixed": "#ffdad6",
+              "on-secondary-container": "#b7b5b4",
+              "surface-container": "#1d1f29",
+              "secondary": "#c8c6c5",
+              "surface-container-low": "#191b24",
+              "on-error": "#690005",
+              "secondary-container": "#474746",
+              "on-primary-fixed": "#410002",
+              "on-background": "#e1e1ef",
+              "on-tertiary": "#003732",
+              "on-surface-variant": "#e3beba",
+              "primary-container": "#fe554d",
+              "surface-dim": "#11131c",
+              "error-container": "#93000a",
+              "tertiary-container": "#13a296",
+              "on-tertiary-fixed-variant": "#005049",
+              "primary-fixed-dim": "#ffb4ac",
+              "outline-variant": "#5b403d",
+              "outline": "#aa8985",
+              "on-tertiary-container": "#00302b",
+              "surface-tint": "#ffb4ac",
+              "surface-variant": "#32343e",
+              "inverse-on-surface": "#2e303a",
+              "tertiary": "#62d9cc"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #11131c; color: #e1e1ef; }
+        .font-space-grotesk { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(40, 41, 51, 0.6); backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-surface/40 dark:bg-slate-900/40 backdrop-blur-xl shadow-2xl shadow-black/20 flex justify-between items-center w-full px-6 h-16">
+<div class="flex items-center gap-4">
+<button class="text-red-500 hover:bg-white/10 transition-colors p-2 rounded-lg active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-space-grotesk italic font-black tracking-tighter text-red-600 dark:text-red-500 text-xl">ZÁRATE AUTOS</h1>
+</div>
+<div class="flex items-center gap-6">
+<!-- toggle-theme-switch (ON) -->
+<div class="flex items-center gap-3" id="toggle-theme-switch">
+<span class="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Modo Noche</span>
+<button class="w-10 h-5 bg-primary rounded-full relative transition-colors">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-on-primary rounded-full shadow-sm"></div>
+</button>
+</div>
+<button class="text-red-500 hover:bg-white/10 transition-colors p-2 rounded-lg active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="dark_mode" style="font-variation-settings: 'FILL' 1;">dark_mode</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8">
+<!-- Dashboard Header & Controls -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="font-label text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Panel de Control</span>
+<!-- badge-mp-subscription -->
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-tertiary-container/20 border border-tertiary-container/30 text-tertiary-fixed text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1 h-1 rounded-full bg-tertiary animate-pulse"></span>
+                        Premium Activo
+                    </div>
+</div>
+<h2 class="font-headline text-4xl font-bold tracking-tight text-on-surface">Telemetría de <span class="text-primary-container">Inventario</span></h2>
+</div>
+<!-- view-selector-group -->
+<div class="glass-panel p-1 rounded-full flex items-center gap-1" id="view-selector-group">
+<button class="px-5 py-2 rounded-full font-label text-xs font-bold uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-all">
+                    Expandido
+                </button>
+<button class="px-5 py-2 rounded-full font-label text-xs font-bold uppercase tracking-wider bg-surface-bright text-primary shadow-lg ring-1 ring-inset ring-white/5 transition-all">
+                    Compacto
+                </button>
+</div>
+</div>
+<!-- Inventory Filters & Search -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+<div class="md:col-span-2 relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-b border-outline-variant focus:border-primary focus:ring-0 text-on-surface py-4 pl-12 pr-4 transition-all" placeholder="Buscar por modelo, SKU o VIN..." type="text"/>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 bg-surface-container-low border-b border-outline-variant py-4 px-4 flex justify-between items-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Filtrar por Estado</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-1 bg-surface-container-low border-b border-outline-variant py-4 px-4 flex justify-between items-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Ordenado por Precio</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="swap_vert">swap_vert</span>
+</div>
+</div>
+</div>
+<!-- Dense Compact List -->
+<div class="space-y-2">
+<!-- Header Row -->
+<div class="grid grid-cols-12 gap-4 px-6 py-2 border-b border-outline-variant/10">
+<div class="col-span-1 font-label text-[9px] font-bold uppercase tracking-widest text-outline">Ref</div>
+<div class="col-span-4 font-label text-[9px] font-bold uppercase tracking-widest text-outline">Identidad del Vehículo</div>
+<div class="col-span-2 font-label text-[9px] font-bold uppercase tracking-widest text-outline">Estado</div>
+<div class="col-span-2 font-label text-[9px] font-bold uppercase tracking-widest text-outline">Valuación</div>
+<div class="col-span-3 font-label text-[9px] font-bold uppercase tracking-widest text-outline text-right">Acciones de Tasación</div>
+</div>
+<!-- List Item 1 -->
+<div class="grid grid-cols-12 items-center gap-4 px-6 py-3 bg-surface-container-low/40 hover:bg-surface-container-high transition-all group rounded-lg">
+<div class="col-span-1 font-headline font-medium text-xs text-on-surface-variant">#9021</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-8 rounded bg-surface-container-highest overflow-hidden relative">
+<img class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="primer plano de un faro delantero de un deportivo rojo de altas prestaciones con líneas marcadas y una iluminación de estudio oscura" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALjd0dDk_MWSpXLZiWZKPCvep-rot10EnY7btAKDYVRSTTFweY-eU4Mk9nbwV1NU00zDd_8f9CPS76YEIv2MBejWypFVOt1nIphiQua_ZT_X8gWWewFyiUeEjT5hmJCR6yRfi2N7zO3b6mDo9dHi6DESQXtTMUvNYB3T4OZ2QKFAuTrTFzO4TZqnWaH-m-2lZn5NcSb-j7wULCmMwH9kzcHjfsXEj1PHSuyebI_lRdG9ADX3uPUe7HX4fgMtnvBgEDPdihBlQgS44"/>
+</div>
+<div>
+<div class="font-headline font-bold text-sm text-on-surface">Porsche 911 GT3</div>
+<div class="font-label text-[10px] text-outline uppercase tracking-tighter">Manual • 4.0L • Shark Blue</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest bg-tertiary-container/10 text-tertiary-fixed border border-tertiary-container/20">Listo</span>
+</div>
+<!-- price-input-group with Technical Tooltip Interaction -->
+<div class="col-span-2 relative">
+<div class="group/price">
+<div class="font-headline font-bold text-sm text-primary">$182,400</div>
+<div class="font-label text-[9px] text-outline">+2.4% vs mes anterior</div>
+<!-- Tooltip Technical -->
+<div class="absolute bottom-full left-0 mb-2 w-48 hidden group-hover/price:block z-50">
+<div class="glass-panel rounded-xl p-3 border border-outline-variant/30 shadow-2xl">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-[8px] font-bold uppercase text-outline">Historial de Precios</span>
+<span class="material-symbols-outlined text-xs text-tertiary" data-icon="trending_up">trending_up</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px]">
+<span class="text-on-surface-variant">Jun '23</span>
+<span class="font-bold">$178,000</span>
+</div>
+<div class="flex justify-between text-[10px]">
+<span class="text-on-surface-variant">Sep '23</span>
+<span class="font-bold">$180,500</span>
+</div>
+<div class="w-full h-1 bg-surface-container-lowest rounded-full overflow-hidden mt-2">
+<div class="w-3/4 h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- btn-status-trigger -->
+<div class="col-span-3 flex justify-end gap-2" id="btn-status-trigger">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary p-1.5 rounded-lg transition-colors active:scale-95">
+<span class="material-symbols-outlined text-base" data-icon="edit">edit</span>
+</button>
+<button class="bg-surface-bright hover:bg-white/10 text-on-surface px-3 py-1.5 rounded-lg font-label text-[10px] font-bold uppercase tracking-wider transition-colors active:scale-95 border border-white/5">
+                        Actualizar Estado
+                    </button>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="grid grid-cols-12 items-center gap-4 px-6 py-3 bg-surface-container-low/40 hover:bg-surface-container-high transition-all group rounded-lg">
+<div class="col-span-1 font-headline font-medium text-xs text-on-surface-variant">#8842</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-8 rounded bg-surface-container-highest overflow-hidden relative">
+<img class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="elegante panel de control de un coche eléctrico moderno que muestra una interfaz digital minimalista de alta tecnología con luz ambiental tenue" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_DeceYFq883r9lxux14XxLe45-Q7eDn-qHrled5nHtiQISFfxikjfJ8dI3It1kcDLq_9iJbsYG3zqUm5jFgkuIHfWw78rHDy_W7mJsBiPDz8H6bmLu2k-QNot4-kvTcK5vb53XwqX3jN0j7qY0WVzUEc5kC7x6_aBfbO_rofLnbc0lOUm-OeqzVRipREjc9R7EMMy45yTcuCu898LSCZjki_OrIW-oYgjAiccGWXnTuI7RvBe1wlMyizTO_LdEPPtaE-WGp-kDIw"/>
+</div>
+<div>
+<div class="font-headline font-bold text-sm text-on-surface">Audi RS e-tron GT</div>
+<div class="font-label text-[10px] text-outline uppercase tracking-tighter">Electric • Quattro • Kemora Gray</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest bg-error-container/10 text-error border border-error-container/20">Mantenimiento</span>
+</div>
+<div class="col-span-2 relative">
+<div class="group/price">
+<div class="font-headline font-bold text-sm text-primary">$139,900</div>
+<div class="font-label text-[9px] text-outline">Mercado Estabilizado</div>
+<div class="absolute bottom-full left-0 mb-2 w-48 hidden group-hover/price:block z-50">
+<div class="glass-panel rounded-xl p-3 border border-outline-variant/30 shadow-2xl">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-[8px] font-bold uppercase text-outline">Historial de Precios</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="trending_flat">trending_flat</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px]">
+<span class="text-on-surface-variant">Ago '23</span>
+<span class="font-bold">$139,900</span>
+</div>
+<div class="flex justify-between text-[10px]">
+<span class="text-on-surface-variant">Dic '23</span>
+<span class="font-bold">$139,900</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-3 flex justify-end gap-2">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary p-1.5 rounded-lg transition-colors active:scale-95">
+<span class="material-symbols-outlined text-base" data-icon="edit">edit</span>
+</button>
+<button class="bg-surface-bright hover:bg-white/10 text-on-surface px-3 py-1.5 rounded-lg font-label text-[10px] font-bold uppercase tracking-wider transition-colors active:scale-95 border border-white/5">
+                        Actualizar Estado
+                    </button>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="grid grid-cols-12 items-center gap-4 px-6 py-3 bg-surface-container-low/40 hover:bg-surface-container-high transition-all group rounded-lg">
+<div class="col-span-1 font-headline font-medium text-xs text-on-surface-variant">#7719</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-8 rounded bg-surface-container-highest overflow-hidden relative">
+<img class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="vista frontal de un deportivo oscuro de lujo con luces diurnas de color ámbar brillante sobre un fondo urbano oscuro" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0OABJgSyL5gmUmFbj5EGKMs4znr1CuiHwZrFQCnBrEl9381PxB4ah4a_mMJwR8a1fi0ibKfYyIryAQOcNx2eMX3pHZ6SrkKDWDJ_hlNtUz0VBI_JbESyW8NpSfvnVNDaEDdnTa7UfJu2dCiI0gqfcbT0GpXWuxeJTXa9D1bSDNPboyORAFNA03I05-hHlImnE7cDBSFhPSFjtBO5JPBFn3pJ2emSuwP7ZHAsvlSHr0oSYTj2fBe5UEOqUnj7fmKF1lJs9yij2ksk"/>
+</div>
+<div>
+<div class="font-headline font-bold text-sm text-on-surface">Ferrari F8 Tributo</div>
+<div class="font-label text-[10px] text-outline uppercase tracking-tighter">V8 Twin-Turbo • Nero DS</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest bg-primary-container/10 text-primary border border-primary-container/20">Agotado</span>
+</div>
+<div class="col-span-2 relative">
+<div class="group/price">
+<div class="font-headline font-bold text-sm text-primary">$276,000</div>
+<div class="font-label text-[9px] text-error">-1.2% Venta Flash</div>
+<div class="absolute bottom-full left-0 mb-2 w-48 hidden group-hover/price:block z-50">
+<div class="glass-panel rounded-xl p-3 border border-outline-variant/30 shadow-2xl">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-[8px] font-bold uppercase text-outline">Historial de Precios</span>
+<span class="material-symbols-outlined text-xs text-error" data-icon="trending_down">trending_down</span>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px]">
+<span class="text-on-surface-variant">Oct '23</span>
+<span class="font-bold">$281,000</span>
+</div>
+<div class="flex justify-between text-[10px]">
+<span class="text-on-surface-variant">Nov '23</span>
+<span class="font-bold">$276,000</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-3 flex justify-end gap-2">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary p-1.5 rounded-lg transition-colors active:scale-95">
+<span class="material-symbols-outlined text-base" data-icon="edit">edit</span>
+</button>
+<button class="bg-surface-bright hover:bg-white/10 text-on-surface px-3 py-1.5 rounded-lg font-label text-[10px] font-bold uppercase tracking-wider transition-colors active:scale-95 border border-white/5">
+                        Actualizar Estado
+                    </button>
+</div>
+</div>
+<!-- List Item 4 -->
+<div class="grid grid-cols-12 items-center gap-4 px-6 py-3 bg-surface-container-low/40 hover:bg-surface-container-high transition-all group rounded-lg">
+<div class="col-span-1 font-headline font-medium text-xs text-on-surface-variant">#5520</div>
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-12 h-8 rounded bg-surface-container-highest overflow-hidden relative">
+<img class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="perfil lateral de una moderna berlina de lujo blanca metálica que refleja las luces de la ciudad por la noche con un fondo desenfocado" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW0VBwxvxNQyFSQVeOlC9Pw-KxhJFQELA4zSCNXlUtmOI6hzqQlNgGk7f_ZptHm27degdEn7z9JW2CjZYst8qRcBS--hbBsMCyp1cxQ6bpmk10isVjSdn6MjBAtQW2rF-1anMtSuWjKzel9mZxdycDqG0tpbaS4iD8xfZt7EOupHSaJt7V8oyndYeTzwRcq-64TwbJN_Gh0SHAR1qmuAGKJb7PEOrTmy8JPomiuDeQlPplM_OEETF42JtZLBHLYzgCCMs3vGxigDY"/>
+</div>
+<div>
+<div class="font-headline font-bold text-sm text-on-surface">BMW M5 CS</div>
+<div class="font-label text-[10px] text-outline uppercase tracking-tighter">xDrive • Frozen Deep Green</div>
+</div>
+</div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest bg-secondary-container/20 text-secondary border border-secondary-container/30">En Tránsito</span>
+</div>
+<div class="col-span-2 relative">
+<div class="group/price">
+<div class="font-headline font-bold text-sm text-primary">$142,000</div>
+<div class="font-label text-[9px] text-outline">Objetivo MSRP</div>
+<div class="absolute bottom-full left-0 mb-2 w-48 hidden group-hover/price:block z-50">
+<div class="glass-panel rounded-xl p-3 border border-outline-variant/30 shadow-2xl">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label text-[8px] font-bold uppercase text-outline">Información</span>
+<span class="material-symbols-outlined text-xs text-on-surface-variant" data-icon="info">info</span>
+</div>
+<div class="text-[10px] text-on-surface-variant italic">
+                                    Precios preliminares pendientes de la logística final de envío.
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-3 flex justify-end gap-2">
+<button class="bg-primary/10 hover:bg-primary/20 text-primary p-1.5 rounded-lg transition-colors active:scale-95">
+<span class="material-symbols-outlined text-base" data-icon="edit">edit</span>
+</button>
+<button class="bg-surface-bright hover:bg-white/10 text-on-surface px-3 py-1.5 rounded-lg font-label text-[10px] font-bold uppercase tracking-wider transition-colors active:scale-95 border border-white/5">
+                        Actualizar Estado
+                    </button>
+</div>
+</div>
+</div>
+<!-- Performance Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+<div class="glass-panel rounded-2xl p-6 border border-white/5">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label text-[10px] font-black uppercase tracking-widest text-outline">Ventas Mensuales</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="payments">payments</span>
+</div>
+<div class="font-headline text-3xl font-bold text-on-surface mb-1">$2.4M</div>
+<div class="flex items-center gap-1 text-[10px] text-tertiary font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-xs" data-icon="arrow_upward">arrow_upward</span>
+                    14% desde el T3
+                </div>
+</div>
+<div class="glass-panel rounded-2xl p-6 border border-white/5">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label text-[10px] font-black uppercase tracking-widest text-outline">Tiempo de Entrega Promedio</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="schedule">schedule</span>
+</div>
+<div class="font-headline text-3xl font-bold text-on-surface mb-1">12 Días</div>
+<div class="flex items-center gap-1 text-[10px] text-error font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-xs" data-icon="arrow_downward">arrow_downward</span>
+                    -2 días de optimización
+                </div>
+</div>
+<div class="glass-panel rounded-2xl p-6 border border-white/5">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label text-[10px] font-black uppercase tracking-widest text-outline">Velocidad de Stock</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="bolt">bolt</span>
+</div>
+<div class="font-headline text-3xl font-bold text-on-surface mb-1">84%</div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="w-[84%] h-full bg-gradient-to-r from-primary to-primary-container"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Visible on Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-surface-container-high/60 backdrop-blur-2xl rounded-t-3xl z-50 shadow-[0_-8px_32px_rgba(0,0,0,0.4)]">
+<div class="flex flex-col items-center justify-center text-red-500 dark:text-red-400 relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-red-500 after:rounded-full translate-y-[-2px] transition-transform">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">Inventario</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="insert_chart">insert_chart</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">Análisis</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">Ventas</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-inter text-[10px] font-semibold uppercase tracking-widest mt-1">Perfil</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ZÁRATE AUTOS | Inventario</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "outline-variant": "#5b403d",
+                        "surface-bright": "#373943",
+                        "on-tertiary-fixed-variant": "#690007",
+                        "on-primary": "#690007",
+                        "on-secondary": "#303030",
+                        "surface-container-lowest": "#0c0e17",
+                        "surface-container-high": "#282933",
+                        "background": "#11131c",
+                        "outline": "#aa8985",
+                        "on-primary-container": "#5c0005",
+                        "surface-container": "#1d1f29",
+                        "primary": "#fe554d",
+                        "on-tertiary-fixed": "#690007",
+                        "tertiary-fixed-dim": "#fe554d",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-container": "#690007",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#fe554d",
+                        "on-surface": "#e1e1ef",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-primary-fixed-variant": "#93000d",
+                        "on-primary-fixed": "#410002",
+                        "secondary": "#c8c6c5",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#fe554d",
+                        "primary-container": "#fe554d",
+                        "on-secondary-container": "#b7b5b4",
+                        "error": "#fe554d",
+                        "surface-variant": "#32343e",
+                        "tertiary": "#fe554d",
+                        "surface-container-low": "#191b24",
+                        "on-tertiary": "#690007",
+                        "surface-container-highest": "#32343e",
+                        "secondary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#fe554d",
+                        "inverse-primary": "#b72121",
+                        "tertiary-fixed": "#fe554d",
+                        "surface": "#11131c",
+                        "on-surface-variant": "#e3beba",
+                        "primary-fixed": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #11131c;
+            color: #e1e1ef;
+            font-family: 'Inter', sans-serif;
+            min-height: 100dvh;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(40, 41, 51, 0.6);
+            backdrop-filter: blur(20px);
+        }
+
+        .filter-pill {
+            background: rgba(248, 81, 73, 0.05);
+            border: 1px solid #F85149;
+            color: white !important;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-pill:hover {
+            background: rgba(248, 81, 73, 0.1);
+            border-color: #F85149;
+        }
+
+        .filter-pill.active {
+            background: #F85149;
+            border-color: #F85149;
+            color: white !important;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none !important;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            width: 14rem;
+            background: #1d1f29;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.8);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .dropdown-menu.active {
+            display: flex !important;
+        }
+
+        .dropdown-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+
+        .btn-pill-active {
+            background-color: #fe554d !important;
+            color: #690007 !important;
+            box-shadow: 0 4px 12px rgba(254, 85, 77, 0.4) !important;
+        }
+
+        .btn-pill-mob.active {
+            background-color: #fe554d;
+            color: #690007;
+        }
+
+        .btn-pill-mob-chip.active {
+            background-color: rgba(254, 85, 77, 0.2);
+            border-color: #fe554d;
+            color: #fe554d;
+        }
+
+        .adv-filter-chip.active {
+            border-color: #fe554d;
+            background: rgba(254, 85, 77, 0.1);
+        }
+
+        .adv-filter-chip.active span {
+            color: #fe554d;
+        }
+
+        /* Detección de orientación */
+        .scroller.landscape {
+            aspect-ratio: 4/3;
+        }
+
+        .scroller.portrait {
+            aspect-ratio: 3/4;
+        }
+
+        img.landscape,
+        img.portrait {
+            object-fit: contain !important;
+            width: 100%;
+            height: 100%;
+            background: #0c0e17;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #32343e;
+            border-radius: 10px;
+        }
+
+        button.w-full.py-4.bg-primary.text-on-primary.font-bold.rounded-xl.flex.items-center.justify-center.gap-3.hover\:opacity-90.active\:scale-\[0\.98\].transition-all.uppercase.text-xs.tracking-widest.shadow-xl.shadow-primary\/20 {
+            color: #ffff !important;
+        }
+
+        button.bg-\[\#fe554d\].text-\[\#690007\].px-4.py-1\.5.rounded-md.text-xs.font-bold.tracking-widest.hover\:scale-95.transition-transform.duration-150.uppercase {
+            color: #fff !important;
+        }
+
+        .filter-pill {
+            background: rgba(248, 81, 73, 0.05);
+            /* border: 1px solid #F85149; */
+            color: white !important;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-[120] bg-gradient-to-b from-[#191b24] to-[#11131c]">
+        <div class="flex justify-between items-center w-full px-4 md:px-6 py-2.5 max-w-7xl mx-auto">
+            <div class="flex items-center gap-3">
+                <img src="/LogoZarateAutos.png" alt="Zárate Autos" class="h-12 md:h-16 w-auto object-contain">
+                <h1
+                    class="text-xl md:text-3xl font-bold tracking-tight text-white uppercase font-headline leading-none whitespace-nowrap">
+                    ZÁRATE AUTOS
+                </h1>
+            </div>
+            <button onclick="window.location.href='/admin/login.html'"
+                class="bg-[#fe554d] text-[#690007] px-4 py-1.5 rounded-md text-xs font-bold tracking-widest hover:scale-95 transition-transform duration-150 uppercase">INGRESAR</button>
+        </div>
+    </header>
+
+    <!-- Espaciador para Header Fijo -->
+    <div class="h-[80px] md:h-[100px]"></div>
+
+    <!-- Cockpit de Filtros (Responsive & Sticky) -->
+    <div
+        class="sticky top-[80px] md:top-[100px] left-0 right-0 z-[110] bg-[#11131c] border-b border-white/5 py-2 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center gap-3">
+            <div class="relative custom-dropdown" id="dropdown-make">
+                <button onclick="ui.toggleDropdown('make', event)"
+                    class="filter-pill px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-2">
+                    <span id="label-make">MARCA</span>
+                    <span class="material-symbols-outlined text-xs opacity-40 dropdown-arrow">expand_more</span>
+                </button>
+                <div id="menu-make" class="dropdown-menu">
+                    <div class="p-2 custom-scrollbar max-h-60 overflow-y-auto" id="list-make"></div>
+                </div>
+            </div>
+
+            <div class="relative custom-dropdown" id="dropdown-model">
+                <button onclick="ui.toggleDropdown('model', event)"
+                    class="filter-pill px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-2">
+                    <span id="label-model">MODELO</span>
+                    <span class="material-symbols-outlined text-xs opacity-40 dropdown-arrow">expand_more</span>
+                </button>
+                <div id="menu-model" class="dropdown-menu">
+                    <div class="p-2 custom-scrollbar max-h-60 overflow-y-auto" id="list-model"></div>
+                </div>
+            </div>
+
+            <div class="relative custom-dropdown" id="dropdown-type">
+                <button onclick="ui.toggleDropdown('type', event)"
+                    class="filter-pill px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-2">
+                    <span id="label-type">TIPO</span>
+                    <span class="material-symbols-outlined text-xs opacity-40 dropdown-arrow">expand_more</span>
+                </button>
+                <div id="menu-type" class="dropdown-menu">
+                    <div class="p-2 text-[10px] font-bold text-white uppercase tracking-widest flex flex-col gap-1">
+                        <button onclick="ui.selectOption('type', 'ALL', 'TIPO')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md">TODOS</button>
+                        <button onclick="ui.selectOption('type', 'AUTO', 'AUTO')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md">AUTO</button>
+                        <button onclick="ui.selectOption('type', 'SUV', 'SUV')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md">SUV</button>
+                        <button onclick="ui.selectOption('type', 'CAMIONETA', 'CAMIONETA')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md">CAMIONETA</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Precio ahora al lado de Tipo -->
+            <div class="relative custom-dropdown" id="dropdown-price">
+                <button onclick="ui.toggleDropdown('price', event)"
+                    class="filter-pill px-4 py-2 rounded-full text-[10px] font-bold text-white uppercase tracking-widest flex items-center gap-2">
+                    <span id="label-price">PRECIO</span>
+                    <span class="material-symbols-outlined text-xs opacity-40 dropdown-arrow">expand_more</span>
+                </button>
+                <div id="menu-price" class="dropdown-menu">
+                    <div class="p-2 text-[10px] font-bold text-white uppercase tracking-widest flex flex-col gap-1">
+                        <button onclick="ui.selectOption('price', 10000000, 'HASTA 10M')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md text-white/50">HASTA
+                            10M</button>
+                        <button onclick="ui.selectOption('price', 20000000, 'HASTA 20M')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md text-white/50">HASTA
+                            20M</button>
+                        <button onclick="ui.selectOption('price', 30000000, 'HASTA 30M')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md text-white/50">HASTA
+                            30M</button>
+                        <button onclick="ui.selectOption('price', 40000000, 'HASTA 40M')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md text-white/50">HASTA
+                            40M</button>
+                        <button onclick="ui.selectOption('price', 50000000, 'HASTA 50M')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md text-white/50">HASTA
+                            50M</button>
+                        <button onclick="ui.selectOption('price', 80000000, 'HASTA 80M')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md text-white/50">HASTA
+                            80M</button>
+                        <button onclick="ui.selectOption('price', 999999999, 'TODOS')"
+                            class="w-full text-left px-4 py-2 hover:bg-white/5 rounded-md text-white/50">TODOS</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-6 w-px bg-white/10 mx-1"></div>
+
+            <!-- Estado -->
+            <div class="flex bg-white/5 rounded-full p-1 border border-white/10">
+                <button id="pill-condition-NUEVO" onclick="ui.selectOption('condition', 'NUEVO', 'NUEVO')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Nuevo</button>
+                <button id="pill-condition-USADO" onclick="ui.selectOption('condition', 'USADO', 'USADO')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Usado</button>
+            </div>
+
+            <!-- Transmisión -->
+            <div class="flex bg-white/5 rounded-full p-1 border border-white/10">
+                <button id="pill-trans-MANUAL" onclick="ui.selectOption('trans', 'MANUAL', 'MANUAL')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Manual</button>
+                <button id="pill-trans-AUTOMATICA" onclick="ui.selectOption('trans', 'AUTOMATICA', 'AUTO')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Auto</button>
+            </div>
+
+            <!-- Combustible con GNC añadido -->
+            <div class="flex bg-white/5 rounded-full p-1 border border-white/10">
+                <button id="pill-fuel-NAFTA" onclick="ui.selectOption('fuel', 'NAFTA', 'NAFTA')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Nafta</button>
+                <button id="pill-fuel-DIESEL" onclick="ui.selectOption('fuel', 'DIESEL', 'DIESEL')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Diesel</button>
+                <button id="pill-fuel-GNC" onclick="ui.selectOption('fuel', 'GNC', 'GNC')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">GNC</button>
+                <button id="pill-fuel-HIBRIDO" onclick="ui.selectOption('fuel', 'HIBRIDO', 'HIBRIDO')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Híb</button>
+                <button id="pill-fuel-ELECTRICO" onclick="ui.selectOption('fuel', 'ELECTRICO', 'ELECTRICO')"
+                    class="px-3 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-all">Elec</button>
+            </div>
+
+            <div
+                class="flex items-center bg-white/5 border border-white/10 rounded-full px-4 py-1.5 focus-within:border-primary transition-colors">
+                <span class="text-[9px] font-bold text-white/40 uppercase tracking-widest mr-2">AÑO</span>
+                <input type="number" id="input-year" placeholder="2024"
+                    class="bg-transparent border-none p-0 text-[10px] font-bold text-white w-12 focus:ring-0 placeholder:text-white/10"
+                    oninput="ui.updateYear(this.value)">
+            </div>
+
+            <button onclick="ui.resetFilters()"
+                class="w-8 h-8 rounded-full flex items-center justify-center bg-white/5 border border-white/5 text-white/30 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-sm">restart_alt</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header de Agencia (Micrositio) -->
+    <div id="agency-hero" class="hidden peer pt-20 md:pt-36 bg-surface-container-lowest border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row gap-10 items-center md:items-start text-center md:text-left">
+                <!-- Logo -->
+                <div id="agency-logo-container"
+                    class="w-32 h-32 md:w-48 md:h-48 rounded-[2rem] bg-white/5 border border-white/10 p-6 flex items-center justify-center shrink-0 shadow-2xl overflow-hidden">
+                    <span class="material-symbols-outlined text-5xl text-white/10">store</span>
+                </div>
+
+                <div class="flex-1 space-y-6">
+                    <div>
+                        <h1 id="agency-name"
+                            class="text-4xl md:text-6xl font-headline font-bold text-white tracking-tighter uppercase leading-none mb-4">
+                            NOMBRE DE AGENCIA</h1>
+                        <p id="agency-about"
+                            class="text-on-surface-variant max-w-2xl text-sm md:text-base font-light leading-relaxed">
+                            Descripción de la agencia...</p>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                        <a id="agency-whatsapp" href="#" target="_blank"
+                            class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-500 text-xs font-bold uppercase tracking-widest hover:bg-green-500/20 transition-all">
+                            <span class="material-symbols-outlined text-sm">chat</span> WhatsApp
+                        </a>
+                        <div id="agency-location"
+                            class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-bold uppercase tracking-widest">
+                            <span class="material-symbols-outlined text-sm">location_on</span> <span
+                                id="agency-location-text">Dirección</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="pb-32 px-6 max-w-7xl mx-auto pt-10 md:pt-16">
+        <div id="microsite-search-title" class="hidden mb-12">
+            <h2 class="text-[10px] font-black uppercase tracking-[0.4em] text-primary mb-2">Nuestras Publicaciones</h2>
+            <div class="h-1 w-20 bg-primary rounded-full"></div>
+        </div>
+        <div id="vehicle-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16 peer-[:not(.hidden)]:grid-cols-1 peer-[:not(.hidden)]:gap-y-8">
+        </div>
+    </main>
+
+    <!-- Mobile Nav -->
+    <nav
+        class="fixed bottom-0 left-0 right-0 z-[100] glass-panel border-t border-white/5 md:hidden px-6 py-2 flex justify-around items-center rounded-t-2xl">
+        <button onclick="ui.resetFilters()"
+            class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined text-xl">restart_alt</span>
+            <span class="text-[8px] font-bold uppercase tracking-[0.2em]">Limpiar</span>
+        </button>
+        <button onclick="ui.shareInventory()"
+            class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors group">
+            <span class="material-symbols-outlined text-xl">share</span>
+            <span class="text-[8px] font-bold uppercase tracking-[0.2em]">Compartir</span>
+        </button>
+        <div class="flex flex-col items-center gap-1 text-white">
+            <span id="results-count-mob" class="text-xs font-bold">0</span>
+            <span class="text-[8px] font-bold uppercase tracking-[0.2em]">Unidades</span>
+        </div>
+    </nav>
+
+    <div id="advanced-filter-modal" class="fixed inset-0 z-[200] hidden">
+        <div class="absolute inset-0 bg-background/80 backdrop-blur-md" onclick="ui.closeAdvancedFilters()"></div>
+        <div class="absolute bottom-0 inset-x-0 bg-[#282933] rounded-t-[2.5rem] p-8 max-h-[85vh] overflow-y-auto translate-y-full transition-transform duration-300 no-scrollbar"
+            id="advanced-filter-content">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="font-headline text-2xl font-bold text-white uppercase">Filtros</h2>
+                <button onclick="ui.resetFilters()"
+                    class="text-[10px] font-bold text-primary uppercase tracking-widest px-4 py-2 bg-white/5 rounded-full border border-white/5">Limpiar</button>
+            </div>
+
+            <div class="space-y-10">
+                <!-- Marcas -->
+                <section>
+                    <label
+                        class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Marca</label>
+                    <div id="adv-list-make" class="flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
+                </section>
+
+                <!-- Modelos -->
+                <section>
+                    <label
+                        class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Modelo</label>
+                    <div id="adv-list-model" class="flex gap-3 overflow-x-auto no-scrollbar pb-2"></div>
+                </section>
+
+                <div class="grid grid-cols-2 gap-8">
+                    <!-- Tipo -->
+                    <section>
+                        <label
+                            class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Tipo</label>
+                        <select onchange="ui.selectOption('type', this.value, this.options[this.selectedIndex].text)"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:ring-primary focus:border-primary">
+                            <option value="ALL">TODOS</option>
+                            <option value="AUTO">AUTO</option>
+                            <option value="SUV">SUV</option>
+                            <option value="CAMIONETA">CAMIONETA</option>
+                        </select>
+                    </section>
+
+                    <!-- Precio -->
+                    <section>
+                        <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Precio
+                            Máx</label>
+                        <select onchange="ui.selectOption('price', this.value, this.options[this.selectedIndex].text)"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:ring-primary focus:border-primary">
+                            <option value="999999999">TODOS</option>
+                            <option value="15000000">HASTA 15M</option>
+                            <option value="30000000">HASTA 30M</option>
+                            <option value="50000000">HASTA 50M</option>
+                        </select>
+                    </section>
+                </div>
+
+                <!-- Estado -->
+                <section>
+                    <label
+                        class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Estado</label>
+                    <div class="flex bg-white/5 rounded-xl p-1 border border-white/10">
+                        <button id="pill-condition-ALL-mob" onclick="ui.selectOption('condition', 'ALL', 'TODOS')"
+                            class="flex-1 py-2.5 rounded-lg text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all btn-pill-mob">Todos</button>
+                        <button id="pill-condition-NUEVO-mob" onclick="ui.selectOption('condition', 'NUEVO', 'NUEVO')"
+                            class="flex-1 py-2.5 rounded-lg text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all btn-pill-mob">Nuevo</button>
+                        <button id="pill-condition-USADO-mob" onclick="ui.selectOption('condition', 'USADO', 'USADO')"
+                            class="flex-1 py-2.5 rounded-lg text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all btn-pill-mob">Usado</button>
+                    </div>
+                </section>
+
+                <!-- Transmisión -->
+                <section>
+                    <label
+                        class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Transmisión</label>
+                    <div class="flex bg-white/5 rounded-xl p-1 border border-white/10">
+                        <button id="pill-trans-ALL-mob" onclick="ui.selectOption('trans', 'ALL', 'TODAS')"
+                            class="flex-1 py-2.5 rounded-lg text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all btn-pill-mob">Todas</button>
+                        <button id="pill-trans-MANUAL-mob" onclick="ui.selectOption('trans', 'MANUAL', 'MANUAL')"
+                            class="flex-1 py-2.5 rounded-lg text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all btn-pill-mob">Manual</button>
+                        <button id="pill-trans-AUTOMATICA-mob" onclick="ui.selectOption('trans', 'AUTOMATICA', 'AUTO')"
+                            class="flex-1 py-2.5 rounded-lg text-[9px] font-bold uppercase tracking-widest text-white/40 transition-all btn-pill-mob">Auto</button>
+                    </div>
+                </section>
+
+                <!-- Combustible -->
+                <section>
+                    <label
+                        class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Combustible</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="pill-fuel-ALL-mob" onclick="ui.selectOption('fuel', 'ALL', 'TODOS')"
+                            class="px-4 py-2 rounded-full border border-white/10 text-[9px] font-bold uppercase tracking-widest text-white/40 btn-pill-mob-chip">Todos</button>
+                        <button id="pill-fuel-NAFTA-mob" onclick="ui.selectOption('fuel', 'NAFTA', 'NAFTA')"
+                            class="px-4 py-2 rounded-full border border-white/10 text-[9px] font-bold uppercase tracking-widest text-white/40 btn-pill-mob-chip">Nafta</button>
+                        <button id="pill-fuel-DIESEL-mob" onclick="ui.selectOption('fuel', 'DIESEL', 'DIESEL')"
+                            class="px-4 py-2 rounded-full border border-white/10 text-[9px] font-bold uppercase tracking-widest text-white/40 btn-pill-mob-chip">Diesel</button>
+                        <button id="pill-fuel-GNC-mob" onclick="ui.selectOption('fuel', 'GNC', 'GNC')"
+                            class="px-4 py-2 rounded-full border border-white/10 text-[9px] font-bold uppercase tracking-widest text-white/40 btn-pill-mob-chip">GNC</button>
+                    </div>
+                </section>
+
+                <!-- Año -->
+                <section>
+                    <label class="block text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Año</label>
+                    <input type="number" id="input-year-mob" placeholder="Ej: 2024"
+                        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs font-bold text-white focus:ring-primary focus:border-primary placeholder:text-white/10"
+                        oninput="ui.updateYear(this.value)">
+                </section>
+            </div>
+
+            <button onclick="ui.closeAdvancedFilters()"
+                class="w-full mt-12 py-5 bg-primary text-on-primary font-bold rounded-2xl uppercase text-xs tracking-[0.2em] shadow-xl shadow-primary/20">Mostrar
+                Resultados</button>
+        </div>
+    </div>
+
+    <div id="vehicle-modal" class="fixed inset-0 z-[200] hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-background/95 backdrop-blur-xl" onclick="ui.closeModal()"></div>
+        <div id="modal-content" class="relative w-full z-[210]"></div>
+    </div>
+
+    <script src="app.js?v=911"></script>
+</body>
+
+</html>

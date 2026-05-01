@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ZÁRATE AUTOS | Showroom Premium</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#fe554d",
+                        "on-primary": "#690007",
+                        "surface": "#11131c",
+                        "on-surface": "#e1e1ef",
+                        "surface-container-high": "#282933",
+                        "surface-container-lowest": "#0c0e17",
+                        "outline-variant": "#5b403d"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .glass-panel {
+            background: rgba(25, 27, 36, 0.8);
+            backdrop-filter: blur(20px);
+        }
+
+        .scroller img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .scroller img.portrait {
+            object-fit: contain;
+            background: #000;
+        }
+
+        button.w-full.py-4.bg-primary.text-on-primary.font-bold.rounded-xl.flex.items-center.justify-center.gap-3.hover\:opacity-90.active\:scale-\[0\.98\].transition-all.uppercase.text-xs.tracking-widest.shadow-xl.shadow-primary\/20 {
+            color: #ffff !important;
+        }
+
+        button.bg-\[\#fe554d\].text-\[\#690007\].px-4.py-1\.5.rounded-md.text-xs.font-bold.tracking-widest.hover\:scale-95.transition-transform.duration-150.uppercase {
+            color: #fff !important;
+        }
+
+        .filter-pill {
+            background: rgba(248, 81, 73, 0.05);
+            /* border: 1px solid #F85149; */
+            color: white !important;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <h1
+                    class="text-xl md:text-6xl font-bold tracking-tight text-white uppercase font-headline leading-none whitespace-nowrap">
+                    ZÁRATE AUTOS</h1>
+            </div>
+            <button onclick="ui.shareInventory()"
+                class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-all">
+                <span class="material-symbols-outlined text-xl">share</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-32 max-w-7xl mx-auto px-6">
+        <!-- Vehicle Grid -->
+        <div id="vehicle-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <!-- Dynamic Content -->
+        </div>
+    </main>
+
+    <!-- Navigation Bar (Mobile) -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-panel border-t border-white/10 py-2.5 px-10 rounded-t-2xl">
+        <div class="flex justify-between items-center">
+            <button onclick="ui.resetFilters()" class="flex flex-col items-center gap-0.5 text-white/40">
+                <span class="material-symbols-outlined text-xl">restart_alt</span>
+                <span class="text-[8px] font-bold uppercase tracking-widest">Reset</span>
+            </button>
+            <div class="flex flex-col items-center">
+                <span id="results-count-mob" class="text-sm font-headline font-bold text-primary">0</span>
+                <span class="text-[8px] font-bold uppercase tracking-widest text-white/40">Unidades</span>
+            </div>
+            <button onclick="ui.shareInventory()" class="flex flex-col items-center gap-0.5 text-primary">
+                <span class="material-symbols-outlined text-xl">share</span>
+                <span class="text-[8px] font-bold uppercase tracking-widest">Enviar</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Vehicle Modal -->
+    <div id="vehicle-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm" onclick="ui.closeModal()"></div>
+        <div id="modal-content" class="relative w-full h-full md:h-auto md:max-w-4xl md:mx-auto md:top-10">
+            <!-- Dynamic Content -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/public-site/app.js?v=911"></script>
+</body>
+
+</html>
